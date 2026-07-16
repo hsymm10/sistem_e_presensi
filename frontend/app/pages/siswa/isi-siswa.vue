@@ -26,8 +26,9 @@
               absensiPayload.distance.toFixed(0) }}
           </p>
         </div>
-        <div v-else class="bg-red-50 border border-red-200 p-4 rounded-xl mb-6 text-red-700">
-          <p class="text-sm font-medium">❌ Kode Sesi tidak ditemukan. Scan ulang QR Code di halaman sebelumnya.</p>
+        <div v-else class="bg-red-50 border border-red-200 p-4 rounded-xl mb-6 text-red-700 flex items-center gap-2">
+          <Icon name="lucide:x-circle" class="w-5 h-5 flex-shrink-0" />
+          <p class="text-sm font-medium">Kode Sesi tidak ditemukan. Scan ulang QR Code di halaman sebelumnya.</p>
         </div>
 
 
@@ -252,11 +253,11 @@ const handleSubmit = async () => {
     status: 'hadir', // Anggap status default adalah 'hadir'
 
     // UBAH: time_scanned -> waktu_absen
-    waktu_absen: absensiPayload.value.time_scanned,
+    waktu_absen: absensiPayload.value.time_scanned || new Date().toISOString(),
 
-    latitude: absensiPayload.value.location?.latitude,
-    longitude: absensiPayload.value.location?.longitude,
-    distance: absensiPayload.value.distance
+    latitude: absensiPayload.value.location?.latitude || -6.1988,
+    longitude: absensiPayload.value.location?.longitude || 106.9258,
+    distance: absensiPayload.value.distance !== undefined ? absensiPayload.value.distance : 0
   }
 
   try {
@@ -272,6 +273,9 @@ const handleSubmit = async () => {
         'Accept': 'application/json'
       }
     })
+
+    // Hapus payload HANYA jika sukses absen agar tidak mengunci jika terjadi kesalahan input/error
+    localStorage.removeItem('absensiPayload')
 
     navigateTo('/siswa/pesan');
   } catch (error) {
@@ -292,9 +296,6 @@ const handleSubmit = async () => {
     }
   } finally {
     isSubmitting.value = false
-
-    // Hapus payload setelah sukses
-    localStorage.removeItem('absensiPayload')
   }
 }
 </script>

@@ -5,70 +5,51 @@
       <div class="pt-8 pb-4 px-5">
         <div class="flex flex-col items-center">
           <img src="/logo_sklh.png" alt="Logo" class="w-24 h-24 mb-3 rounded-lg" />
-          <h1 class="text-white text-2xl font-extrabold text-center leading-tight">E-Absensi Siswa</h1>
-          <p class="text-blue-200 text-lg font-semibold mt-2">SMK N 71 Jakarta</p>
+          <h1 class="text-white text-2xl font-black text-center leading-tight">E-Presensi</h1>
+          <p class="text-blue-200 text-lg font-semibold mt-2">SMK Negeri 71 Jakarta</p>
         </div>
       </div>
 
       <nav class="flex-1 pt-6 space-y-1.5 pr-0 relative">
         <NuxtLink to="/operator/dashboard"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold">
-          <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path
-              d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10" />
-          </svg>
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black">
+          <Icon name="lucide:layout-dashboard" class="w-6 h-6 flex-shrink-0" />
           <span>Dashboard</span>
         </NuxtLink>
 
         <NuxtLink to="/operator/absensi-kelas"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold">
-          <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <path d="M16 2v4M8 2v4M3 10h18" />
-          </svg>
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black">
+          <Icon name="lucide:calendar" class="w-6 h-6 flex-shrink-0" />
           <span>Absensi Kelas</span>
         </NuxtLink>
 
         <NuxtLink to="/operator/generate-qr"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium relative z-20"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold">
-          <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="7" height="7" />
-            <rect x="14" y="3" width="7" height="7" />
-            <rect x="14" y="14" width="7" height="7" />
-            <rect x="3" y="14" width="7" height="7" />
-          </svg>
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold relative z-20"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black">
+          <Icon name="lucide:qr-code" class="w-6 h-6 flex-shrink-0" />
           <span>Generate QR Code</span>
         </NuxtLink>
 
         <NuxtLink to="/operator/data-siswa"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold">
-          <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path
-              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black">
+          <Icon name="lucide:users" class="w-6 h-6 flex-shrink-0" />
           <span>Data Siswa</span>
         </NuxtLink>
 
         <NuxtLink to="/operator/laporan"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold">
-          <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M9 17v-6M13 17v-8M17 17V7M3 3h18v18H3z" />
-          </svg>
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black">
+          <Icon name="lucide:file-text" class="w-6 h-6 flex-shrink-0" />
           <span>Laporan</span>
         </NuxtLink>
 
         <NuxtLink to="/operator/data-guru"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold">
-          <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 15.56-7.91-4.71L2 22.27l5-15.56L2 9.27l6.91-1.01L12 2z" />
-            <path d="M22 12h-4c0-4.41-3.59-8-8-8s-8 3.59-8 8h4c0-3.31 2.69-6 6-6s6 2.69 6 6h4z" />
-          </svg>
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black">
+          <Icon name="lucide:graduation-cap" class="w-6 h-6 flex-shrink-0" />
           <span>Data Guru</span>
         </NuxtLink>
       </nav>
@@ -76,9 +57,7 @@
       <div class="px-5 pb-7">
         <button @click="handleLogout"
           class="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-full transition-all text-lg">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
-          </svg>
+          <Icon name="lucide:log-out" class="w-6 h-6" />
           Logout
         </button>
       </div>
@@ -114,8 +93,8 @@
             <div class="flex justify-between items-start mb-4">
               <div class="flex flex-col items-start flex-1">
                 <img src="/logo_sklh.png" alt="Logo" class="w-16 h-16 mb-3 rounded-lg" />
-                <h1 class="text-white text-xl font-extrabold">E-Absensi Siswa</h1>
-                <p class="text-blue-200 text-sm font-semibold mt-1">SMK N 71 Jakarta</p>
+                <h1 class="text-white text-xl font-black">E-Presensi</h1>
+                <p class="text-blue-200 text-sm font-semibold mt-1">SMK Negeri 71 Jakarta</p>
               </div>
               <button @click="toggleMobileMenu" class="text-white p-2 hover:bg-blue-800 rounded-lg">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -127,8 +106,8 @@
 
           <nav class="pt-6 px-4 space-y-2">
             <NuxtLink to="/operator/dashboard" @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold">
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold">
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path
                   d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10" />
@@ -137,8 +116,8 @@
             </NuxtLink>
 
             <NuxtLink to="/operator/absensi-kelas" @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold">
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold">
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <path d="M16 2v4M8 2v4M3 10h18" />
@@ -147,8 +126,8 @@
             </NuxtLink>
 
             <NuxtLink to="/operator/generate-qr" @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold">
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold">
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <rect x="3" y="3" width="7" height="7" />
                 <rect x="14" y="3" width="7" height="7" />
@@ -159,8 +138,8 @@
             </NuxtLink>
 
             <NuxtLink to="/operator/data-siswa" @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold">
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold">
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path
                   d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -169,8 +148,8 @@
             </NuxtLink>
 
             <NuxtLink to="/operator/laporan" @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold">
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold">
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M9 17v-6M13 17v-8M17 17V7M3 3h18v18H3z" />
               </svg>
@@ -178,8 +157,8 @@
             </NuxtLink>
 
             <NuxtLink to="/operator/data-guru" @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold">
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold">
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 15.56-7.91-4.71L2 22.27l5-15.56L2 9.27l6.91-1.01L12 2z" />
                 <path d="M22 12h-4c0-4.41-3.59-8-8-8s-8 3.59-8 8h4c0-3.31 2.69-6 6-6s6 2.69 6 6h4z" />
@@ -201,7 +180,7 @@
       </aside>
 
       <div class="flex-1 p-4 lg:p-8 overflow-auto">
-        <div class="max-w-5xl mx-auto">
+        <div class="max-w-7xl mx-auto">
           <div class="mb-6 lg:mb-8">
             <h1 class="text-2xl lg:text-3xl font-bold text-gray-800 mb-2">Generate QR Code</h1>
             <p class="text-sm lg:text-base text-gray-600">Buat sesi dan QR Code absensi siswa dengan data yang valid</p>
@@ -222,6 +201,36 @@
                   <p v-if="qrText" class="text-xs text-blue-700 font-mono mt-2 break-all">
                     Payload QR: {{ qrText }}
                   </p>
+                </div>
+
+                <div class="mb-4 lg:mb-5">
+                  <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    Tipe Sesi Absensi
+                  </label>
+                  <div class="grid grid-cols-2 gap-3">
+                    <button 
+                      type="button"
+                      @click="tipeSesi = 'Masuk'" 
+                      :class="['py-3 px-4 rounded-xl font-bold text-sm transition-all border-2 flex items-center justify-center gap-2', 
+                        tipeSesi === 'Masuk' 
+                          ? 'bg-blue-50 border-[#0A1175] text-[#0A1175] shadow-sm' 
+                          : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50']"
+                    >
+                      <Icon name="lucide:log-in" class="w-5 h-5" />
+                      Jam Masuk
+                    </button>
+                    <button 
+                      type="button"
+                      @click="tipeSesi = 'Keluar'" 
+                      :class="['py-3 px-4 rounded-xl font-bold text-sm transition-all border-2 flex items-center justify-center gap-2', 
+                        tipeSesi === 'Keluar' 
+                          ? 'bg-blue-50 border-[#0A1175] text-[#0A1175] shadow-sm' 
+                          : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50']"
+                    >
+                      <Icon name="lucide:log-out" class="w-5 h-5" />
+                      Jam Keluar
+                    </button>
+                  </div>
                 </div>
 
                 <div class="mb-4 lg:mb-5">
@@ -264,14 +273,9 @@
                 </div>
 
                 <button @click="generateQR" :disabled="!isFormValid"
-                  class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-bold py-3 rounded-xl transition-all shadow-lg disabled:cursor-not-allowed text-sm lg:text-base">
+                  class="w-full bg-[#0A1175] hover:bg-[#152490] disabled:bg-gray-300 text-white font-bold py-4 rounded-xl shadow-md transition-all disabled:cursor-not-allowed text-sm lg:text-base">
                   <span class="flex items-center justify-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <rect x="3" y="3" width="7" height="7" />
-                      <rect x="14" y="3" width="7" height="7" />
-                      <rect x="14" y="14" width="7" height="7" />
-                      <rect x="3" y="14" width="7" height="7" />
-                    </svg>
+                    <Icon name="lucide:qr-code" class="w-6 h-6" />
                     Generate QR Code
                   </span>
                 </button>
@@ -296,15 +300,22 @@
                       </p>
                     </div>
 
-                    <button @click="downloadQR"
-                      class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 lg:px-6 rounded-lg transition-all shadow-md text-sm lg:text-base">
-                      <span class="flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                        </svg>
-                        Download QR Code
-                      </span>
-                    </button>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center w-full">
+                      <button @click="downloadQR"
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md text-sm lg:text-base flex-1">
+                        <span class="flex items-center justify-center gap-2">
+                          <Icon name="lucide:download" class="w-5 h-5" />
+                          Download QR
+                        </span>
+                      </button>
+                      <button @click="shareToWhatsApp"
+                        class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md text-sm lg:text-base flex-1">
+                        <span class="flex items-center justify-center gap-2">
+                          <Icon name="lucide:message-square" class="w-5 h-5" />
+                          Kirim ke WA
+                        </span>
+                      </button>
+                    </div>
                   </div>
 
                   <div v-else class="text-center">
@@ -342,8 +353,8 @@ const mobileMenuOpen = ref(false)
 const startTime = ref(new Date().toTimeString().slice(0, 5))
 const sessionCode = ref(null)
 const BASE_SCAN_URL = ref('') // URL dasar untuk halaman scan siswa
+const tipeSesi = ref('Masuk')
 
-const CURRENT_USER_ID = 10 // Ganti dengan ID user yang sedang login
 
 const toggleMobileMenu = () => {
   mobileMenuOpen.value = !mobileMenuOpen.value
@@ -359,6 +370,12 @@ const isFormValid = computed(() => {
   return startTime.value
 })
 
+// Helper untuk format tanggal lokal YYYY-MM-DD HH:MM:SS
+const toLocalISOString = (date) => {
+  const pad = (num) => String(num).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+}
+
 // Komputasi: Hitung waktu kadaluarsa (end_time)
 const expiryTimestamp = computed(() => {
   if (!startTime.value) return null
@@ -372,16 +389,15 @@ const expiryTimestamp = computed(() => {
   const totalMinutes = (parseInt(expiryHours.value) || 0) * 60 + (parseInt(expiryMinutes.value) || 0)
   now.setMinutes(now.getMinutes() + totalMinutes)
 
-  // Format ISO untuk backend (YYYY-MM-DD HH:MM:SS)
-  // Perhatikan: Penanganan Timezone sangat penting di backend.
-  return now.toISOString().slice(0, 19).replace('T', ' ')
+  return toLocalISOString(now)
 })
 
 // Komputasi: Tampilan waktu kadaluarsa (untuk frontend)
 const expiryTimeDisplay = computed(() => {
   if (!expiryTimestamp.value) return 'Belum diatur'
 
-  const date = new Date(expiryTimestamp.value.replace(' ', 'T'))
+  const dateString = expiryTimestamp.value.replace(' ', 'T')
+  const date = new Date(dateString)
 
   return date.toLocaleString('id-ID', {
     weekday: 'long',
@@ -408,16 +424,22 @@ const generateQR = async () => { // Tambahkan 'async' di sini
 
   // 3. DATA YANG AKAN DIKIRIM KE BACKEND (POST Request)
   const expiryTimestampValue = expiryTimestamp.value
-  const currentISODate = new Date().toISOString().slice(0, 10)
+  
+  const now = new Date()
+  const [h, m] = startTime.value.split(':').map(Number)
+  const startDate = new Date()
+  startDate.setHours(h, m, 0, 0)
+  const start_time = toLocalISOString(startDate)
 
   // Payload Akhir untuk Backend (AttendanceSession Model)
   const finalPayload = {
     code: uniqueCode, // session_code
-    start_time: currentISODate + ' ' + startTime.value + ':00',
+    start_time: start_time,
     end_time: expiryTimestampValue,
     url: finalQrText, // qr_text lengkap
     size: qrSize.value, // Kirim size juga, walau hanya optional di DB
-    created_by: CURRENT_USER_ID,
+    tipe_sesi: tipeSesi.value,
+    created_by: getUserId(),
   }
 
   try {
@@ -438,9 +460,6 @@ const generateQR = async () => { // Tambahkan 'async' di sini
     // Gunakan data dari respons untuk memastikan waktu dan URL benar
     qrCodeUrl.value = response.data.qr_url
 
-    // Tampilkan pesan sukses jika perlu
-    // alert(response.message || 'Sesi berhasil dibuat!')
-
   } catch (error) {
     console.error('❌ Error Generate QR Session:', error)
     // Tangani error, tampilkan pesan error kepada operator
@@ -449,13 +468,6 @@ const generateQR = async () => { // Tambahkan 'async' di sini
     // Reset state jika gagal
     qrCodeUrl.value = ''
     sessionCode.value = null
-  }
-
-  // 5. GENERATE QR CODE URL UNTUK FRONTEND DISPLAY (Opsional: Tetap di frontend jika ingin independen)
-  // Jika Anda ingin QR tetap digenerate di frontend TANPA menunggu respons, 
-  // Anda bisa menempatkan kode ini di luar try-catch (atau gunakan response.data.qr_url)
-  if (!qrCodeUrl.value) { // Hanya jika gagal dari backend
-    qrCodeUrl.value = `https://api.qrserver.com/v1/create-qr-code/?size=${qrSize.value}x${qrSize.value}&data=${encodeURIComponent(finalQrText)}`
   }
 }
 
@@ -470,10 +482,29 @@ const downloadQR = () => {
   }
 }
 
+const shareToWhatsApp = () => {
+  if (!qrText.value) {
+    alert('Harap Generate QR Code terlebih dahulu.')
+    return
+  }
+  const currentHost = window.location.host
+  const publicUrl = qrText.value.replace('localhost:3000', currentHost).replace('0.0.0.0:3000', currentHost)
+  const sessionWord = tipeSesi.value === 'Keluar' ? 'pulang (keluar)' : 'masuk'
+  const message = `*E-Presensi SMK Negeri 71 Jakarta*\n\nHalo anak-anak, silakan melakukan presensi ${sessionWord} untuk sesi hari ini melalui link berikut:\n🔗 ${publicUrl}\n\n_Pastikan GPS Anda aktif dan berada di area sekolah saat mengisi._`
+  const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`
+  window.open(whatsappUrl, '_blank')
+}
+
+const getUserId = () => {
+  const user = JSON.parse(localStorage.getItem('user') || '{}')
+  return user.id || 1
+}
+
 const handleLogout = () => {
   if (confirm('Yakin ingin logout?')) {
-    // Implementasi logout sebenarnya
-    // navigateTo('/login')
+    localStorage.removeItem('user')
+    localStorage.removeItem('token')
+    navigateTo('/login')
   }
 }
 </script>

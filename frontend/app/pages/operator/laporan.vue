@@ -7,124 +7,65 @@
       <div class="pt-8 pb-4 px-5">
         <div class="flex flex-col items-center">
           <img src="/logo_sklh.png" alt="Logo" class="w-24 h-24 mb-3 rounded-lg" />
-          <h1 class="text-white text-2xl font-extrabold text-center leading-tight">
-            E-Absensi Siswa
+          <h1 class="text-white text-2xl font-black text-center leading-tight">
+            E-Presensi
           </h1>
-          <p class="text-blue-200 text-lg font-semibold mt-2">SMK N 71 Jakarta</p>
+          <p class="text-blue-200 text-lg font-semibold mt-2">SMK Negeri 71 Jakarta</p>
         </div>
       </div>
 
       <nav class="flex-1 pt-6 space-y-1.5 pr-0 relative">
         <NuxtLink
           to="/operator/dashboard"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
-          <svg
-            class="w-6 h-6 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"
-            />
-          </svg>
+          <Icon name="lucide:layout-dashboard" class="w-6 h-6 flex-shrink-0" />
           <span>Dashboard</span>
         </NuxtLink>
 
         <NuxtLink
           to="/operator/absensi-kelas"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
-          <svg
-            class="w-6 h-6 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <path d="M16 2v4M8 2v4M3 10h18" />
-          </svg>
+          <Icon name="lucide:calendar" class="w-6 h-6 flex-shrink-0" />
           <span>Absensi Kelas</span>
         </NuxtLink>
 
         <NuxtLink
           to="/operator/generate-qr"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
-          <svg
-            class="w-6 h-6 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <rect x="3" y="3" width="7" height="7" />
-            <rect x="14" y="3" width="7" height="7" />
-            <rect x="14" y="14" width="7" height="7" />
-            <rect x="3" y="14" width="7" height="7" />
-          </svg>
+          <Icon name="lucide:qr-code" class="w-6 h-6 flex-shrink-0" />
           <span>Generate QR Code</span>
         </NuxtLink>
 
         <NuxtLink
           to="/operator/data-siswa"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
-          <svg
-            class="w-6 h-6 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-            />
-          </svg>
+          <Icon name="lucide:users" class="w-6 h-6 flex-shrink-0" />
           <span>Data Siswa</span>
         </NuxtLink>
 
         <NuxtLink
           to="/operator/laporan"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium relative z-20"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold relative z-20"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
-          <svg
-            class="w-6 h-6 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path d="M9 17v-6M13 17v-8M17 17V7M3 3h18v18H3z" />
-          </svg>
+          <Icon name="lucide:file-text" class="w-6 h-6 flex-shrink-0" />
           <span>Laporan</span>
         </NuxtLink>
 
         <NuxtLink
           to="/operator/data-guru"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
-          <svg
-            class="w-6 h-6 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path d="M12 2l3.09 6.26L22 9.27l-5 15.56-7.91-4.71L2 22.27l5-15.56L2 9.27l6.91-1.01L12 2z" />
-            <path
-              d="M22 12h-4c0-4.41-3.59-8-8-8s-8 3.59-8 8h4c0-3.31 2.69-6 6-6s6 2.69 6 6h4z"
-            />
-          </svg>
+          <Icon name="lucide:graduation-cap" class="w-6 h-6 flex-shrink-0" />
           <span>Data Guru</span>
         </NuxtLink>
       </nav>
@@ -134,15 +75,7 @@
           @click="handleLogout"
           class="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-full transition-all text-lg"
         >
-          <svg
-            class="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewBox="0 0 24 24"
-          >
-            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
-          </svg>
+          <Icon name="lucide:log-out" class="w-6 h-6" />
           Logout
         </button>
       </div>
@@ -199,8 +132,8 @@
             <div class="flex justify-between items-start mb-4">
               <div class="flex flex-col items-start flex-1">
                 <img src="/logo_sklh.png" alt="Logo" class="w-16 h-16 mb-3 rounded-lg" />
-                <h1 class="text-white text-xl font-extrabold">E-Absensi Siswa</h1>
-                <p class="text-blue-200 text-sm font-semibold mt-1">SMK N 71 Jakarta</p>
+                <h1 class="text-white text-xl font-black">E-Presensi</h1>
+                <p class="text-blue-200 text-sm font-semibold mt-1">SMK Negeri 71 Jakarta</p>
               </div>
               <button @click="toggleMobileMenu" class="text-white p-2 hover:bg-blue-800 rounded-lg">
                 <svg
@@ -220,8 +153,8 @@
             <NuxtLink
               to="/operator/dashboard"
               @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg
                 class="w-5 h-5 flex-shrink-0"
@@ -240,8 +173,8 @@
             <NuxtLink
               to="/operator/absensi-kelas"
               @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg
                 class="w-5 h-5 flex-shrink-0"
@@ -259,8 +192,8 @@
             <NuxtLink
               to="/operator/generate-qr"
               @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg
                 class="w-5 h-5 flex-shrink-0"
@@ -280,8 +213,8 @@
             <NuxtLink
               to="/operator/data-siswa"
               @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg
                 class="w-5 h-5 flex-shrink-0"
@@ -300,8 +233,8 @@
             <NuxtLink
               to="/operator/laporan"
               @click="toggleMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg
                 class="w-5 h-5 flex-shrink-0"
@@ -359,19 +292,10 @@
                 <label class="block text-sm font-semibold text-gray-700 mb-2">Pilih Jurusan</label>
                 <button
                   @click="toggleJurusanDropdown"
-                  class="w-full bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 px-4 rounded-xl flex items-center justify-between transition-all border border-gray-300"
+                  class="w-full bg-white hover:bg-gray-50 text-gray-700 font-bold py-3 px-4 rounded-xl flex items-center justify-between transition-all border border-gray-300"
                 >
                   <span>{{ selectedJurusan || 'Pilih Jurusan' }}</span>
-                  <svg
-                    class="w-5 h-5 transition-transform"
-                    :class="jurusanDropdownOpen ? 'rotate-180' : ''"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M19 9l-7 7-7-7" />
-                  </svg>
+                  <Icon name="lucide:chevron-down" class="w-5 h-5 transition-transform" :class="jurusanDropdownOpen ? 'rotate-180' : ''" />
                 </button>
                 <div
                   v-if="jurusanDropdownOpen"
@@ -381,7 +305,7 @@
                     v-for="jurusan in jurusanList"
                     :key="jurusan"
                     @click="selectJurusan(jurusan)"
-                    class="w-full text-left px-4 py-3 hover:bg-blue-50 transition-all text-gray-700 font-medium border-b last:border-b-0"
+                    class="w-full text-left px-4 py-3 hover:bg-blue-50 transition-all text-gray-700 font-bold border-b last:border-b-0"
                   >
                     {{ jurusan }}
                   </button>
@@ -393,20 +317,11 @@
                 <label class="block text-sm font-semibold text-gray-700 mb-2">Pilih Kelas</label>
                 <button
                   @click="handleOpenKelas"
-                  class="w-full bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 px-4 rounded-xl flex items-center justify-between transition-all border border-gray-300"
+                  class="w-full bg-white hover:bg-gray-50 text-gray-700 font-bold py-3 px-4 rounded-xl flex items-center justify-between transition-all border border-gray-300"
                   :class="{ 'opacity-50 cursor-not-allowed': !selectedJurusan }"
                 >
                   <span>{{ selectedKelas || 'Pilih Kelas' }}</span>
-                  <svg
-                    class="w-5 h-5 transition-transform"
-                    :class="kelasDropdownOpen ? 'rotate-180' : ''"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M19 9l-7 7-7-7" />
-                  </svg>
+                  <Icon name="lucide:chevron-down" class="w-5 h-5 transition-transform" :class="kelasDropdownOpen ? 'rotate-180' : ''" />
                 </button>
 
                 <div
@@ -417,7 +332,7 @@
                     v-for="kelas in filteredKelasList"
                     :key="kelas"
                     @click="selectKelas(kelas)"
-                    class="w-full text-left px-4 py-3 hover:bg-blue-50 transition-all text-gray-700 font-medium border-b last:border-b-0"
+                    class="w-full text-left px-4 py-3 hover:bg-blue-50 transition-all text-gray-700 font-bold border-b last:border-b-0"
                   >
                     {{ kelas }}
                   </button>
@@ -435,19 +350,10 @@
                 <label class="block text-sm font-semibold text-gray-700 mb-2">Pilih Tanggal</label>
                 <button
                   @click="toggleCalendar"
-                  class="w-full bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 px-4 rounded-xl flex items-center justify-between transition-all border border-gray-300"
+                  class="w-full bg-white hover:bg-gray-50 text-gray-700 font-bold py-3 px-4 rounded-xl flex items-center justify-between transition-all border border-gray-300"
                 >
-                  <span>{{ selectedDate || 'Pilih Tanggal' }}</span>
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <path d="M16 2v4M8 2v4M3 10h18" />
-                  </svg>
+                  <span>{{ selectedDateDisplay || 'Pilih Tanggal' }}</span>
+                  <Icon name="lucide:calendar" class="w-5 h-5 text-gray-500" />
                 </button>
 
                 <div
@@ -506,52 +412,17 @@
               </div>
             </div>
 
-            <!-- FILTER BTN -->
-            <div class="flex justify-end">
-              <button
-                @click="applyFilter"
-                class="bg-[#0A1175] hover:bg-[#152490] text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg flex items-center gap-2"
-              >
-                <svg
-                  class="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
-                  />
-                </svg>
-                Filter
-              </button>
-            </div>
+            <!-- Button Filter Data removed (automatic filtering on selection) -->
           </div>
 
           <!-- DOWNLOAD -->
           <div v-if="isFiltered" class="flex gap-3 mb-6 justify-end flex-wrap">
             <button
               @click="downloadPDF"
-              class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg flex items-center gap-2"
+              class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md flex items-center gap-2"
             >
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  d="M9 2a2 2 0 00-2 2v8a2 2 0 002 2h6a2 2 0 002-2V6.414A2 2 0 0016.414 5L14 2.586A2 2 0 0012.586 2H9z"
-                />
-                <path d="M3 8a2 2 0 012-2v10h8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
-              </svg>
+              <Icon name="lucide:file-down" class="w-5 h-5" />
               Download PDF
-            </button>
-            <button
-              @click="downloadExcel"
-              class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg flex items-center gap-2"
-            >
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm6-9a1 1 0 10-2 0v5a1 1 0 102 0V8z"
-                />
-              </svg>
-              Download Excel
             </button>
           </div>
 
@@ -586,7 +457,7 @@
                     class="border-b hover:bg-gray-50"
                   >
                     <td class="py-3 px-4">{{ index + 1 }}</td>
-                    <td class="py-3 px-4 font-medium">{{ siswa.nis }}</td>
+                    <td class="py-3 px-4 font-bold">{{ siswa.nis }}</td>
                     <td class="py-3 px-4">{{ siswa.nama }}</td>
                     <td class="py-3 px-4">{{ siswa.kelas }}</td>
                     <td class="py-3 px-4">{{ siswa.jurusan }}</td>
@@ -614,7 +485,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 
 const mobileMenuOpen = ref(false)
 const jurusanDropdownOpen = ref(false)
@@ -624,20 +495,24 @@ const calendarOpen = ref(false)
 const selectedJurusan = ref('')
 const selectedKelas = ref('')
 const selectedDate = ref('')
+const selectedDateDisplay = ref('')
 const isFiltered = ref(false)
+
+onMounted(() => {
+  const today = new Date()
+  const yyyy = today.getFullYear()
+  const mm = String(today.getMonth() + 1).padStart(2, '0')
+  const dd = String(today.getDate()).padStart(2, '0')
+  
+  selectedDate.value = `${yyyy}-${mm}-${dd}`
+  selectedDateDisplay.value = `${dd}/${mm}/${yyyy}`
+})
 
 const jurusanList = ['Animasi', 'DKV', 'RPL']
 
 const kelasMap = {
   RPL: ['X RPL 1', 'X RPL 2', 'XI RPL 1', 'XI RPL 2', 'XII RPL 1', 'XII RPL 2'],
-  Animasi: [
-    'X Animasi 1',
-    'X Animasi 2',
-    'XI Animasi 1',
-    'XI Animasi 2',
-    'XII Animasi 1',
-    'XII Animasi 2'
-  ],
+  Animasi: ['X ANIM 1', 'X ANIM 2', 'XI ANIM 1', 'XI ANIM 2', 'XII ANIM 1', 'XII ANIM 2'],
   DKV: ['X DKV 1', 'X DKV 2', 'XI DKV 1', 'XI DKV 2', 'XII DKV 1', 'XII DKV 2']
 }
 
@@ -681,6 +556,7 @@ const selectJurusan = (jurusan) => {
 const selectKelas = (kelas) => {
   selectedKelas.value = kelas
   kelasDropdownOpen.value = false
+  applyFilter()
 }
 
 const filteredKelasList = computed(() => {
@@ -690,8 +566,10 @@ const filteredKelasList = computed(() => {
 
 const selectDate = (date) => {
   if (!date.isCurrentMonth) return
-  selectedDate.value = date.formatted
+  selectedDate.value = date.full
+  selectedDateDisplay.value = date.formatted
   calendarOpen.value = false
+  applyFilter()
 }
 
 const currentMonthYear = computed(() => {
@@ -722,12 +600,15 @@ const calendarDates = computed(() => {
   // prev month
   for (let i = firstDay - 1; i >= 0; i--) {
     const day = daysInPrevMonth - i
+    const m = currentMonth.value
+    const monthPadded = String(m).padStart(2, '0')
+    const dayPadded = String(day).padStart(2, '0')
     dates.push({
       day,
       isCurrentMonth: false,
       isToday: false,
-      full: `${currentYear.value}-${currentMonth.value}-${day}`,
-      formatted: `${day}/${currentMonth.value}/${currentYear.value}`
+      full: `${currentYear.value}-${monthPadded}-${dayPadded}`,
+      formatted: `${dayPadded}/${monthPadded}/${currentYear.value}`
     })
   }
 
@@ -737,24 +618,30 @@ const calendarDates = computed(() => {
       today.getDate() === i &&
       today.getMonth() === currentMonth.value &&
       today.getFullYear() === currentYear.value
+    const m = currentMonth.value + 1
+    const monthPadded = String(m).padStart(2, '0')
+    const dayPadded = String(i).padStart(2, '0')
     dates.push({
       day: i,
       isCurrentMonth: true,
       isToday,
-      full: `${currentYear.value}-${currentMonth.value + 1}-${i}`,
-      formatted: `${i}/${currentMonth.value + 1}/${currentYear.value}`
+      full: `${currentYear.value}-${monthPadded}-${dayPadded}`,
+      formatted: `${dayPadded}/${monthPadded}/${currentYear.value}`
     })
   }
 
   // next month fill
   const remainingDays = 42 - dates.length
   for (let i = 1; i <= remainingDays; i++) {
+    const m = currentMonth.value + 2
+    const monthPadded = String(m).padStart(2, '0')
+    const dayPadded = String(i).padStart(2, '0')
     dates.push({
       day: i,
       isCurrentMonth: false,
       isToday: false,
-      full: `${currentYear.value}-${currentMonth.value + 2}-${i}`,
-      formatted: `${i}/${currentMonth.value + 2}/${currentYear.value}`
+      full: `${currentYear.value}-${monthPadded}-${dayPadded}`,
+      formatted: `${dayPadded}/${monthPadded}/${currentYear.value}`
     })
   }
 
@@ -779,115 +666,33 @@ const nextMonth = () => {
   }
 }
 
-const applyFilter = () => {
-  isFiltered.value = true
-  siswaData.value = [
-    {
-      nis: '054',
-      nama: 'Xorani Tigar Arya Purnama',
-      kelas: 'X-BPL-2',
-      jurusan: 'Rekayasa Perangkat Lunak',
-      hadir: 28,
-      sakit: 2,
-      izin: 0,
-      alpha: 0
-    },
-    {
-      nis: '055',
-      nama: 'Budi Santoso',
-      kelas: 'X-BPL-2',
-      jurusan: 'Rekayasa Perangkat Lunak',
-      hadir: 28,
-      sakit: 1,
-      izin: 0,
-      alpha: 1
-    },
-    {
-      nis: '056',
-      nama: 'Arif Setiyo Nugroho',
-      kelas: 'X-BPL-2',
-      jurusan: 'Rekayasa Perangkat Lunak',
-      hadir: 28,
-      sakit: 1,
-      izin: 1,
-      alpha: 0
-    },
-    {
-      nis: '057',
-      nama: 'Aryasp',
-      kelas: 'X-BPL-2',
-      jurusan: 'Rekayasa Perangkat Lunak',
-      hadir: 30,
-      sakit: 0,
-      izin: 0,
-      alpha: 0
-    },
-    {
-      nis: '058',
-      nama: 'Asria Saputri',
-      kelas: 'X-BPL-2',
-      jurusan: 'Rekayasa Perangkat Lunak',
-      hadir: 27,
-      sakit: 2,
-      izin: 1,
-      alpha: 0
-    },
-    {
-      nis: '059',
-      nama: 'Citra Handayani',
-      kelas: 'X-BPL-2',
-      jurusan: 'Rekayasa Perangkat Lunak',
-      hadir: 29,
-      sakit: 0,
-      izin: 1,
-      alpha: 0
-    }
-  ]
-}
+const applyFilter = async () => {
+  if (!selectedKelas.value || !selectedDate.value) {
+    return
+  }
 
-const downloadExcel = () => {
-  let csvContent = 'No,NIS,Nama Siswa,Kelas,Jurusan,Hadir,Sakit,Izin,Alpha\n'
-  siswaData.value.forEach((siswa, index) => {
-    csvContent += `${index + 1},"${siswa.nis}","${siswa.nama}","${siswa.kelas}","${siswa.jurusan}",${siswa.hadir},${siswa.sakit},${siswa.izin},${siswa.alpha}\n`
-  })
-  const encodedUri = encodeURI('data:text/csv;charset=utf-8,' + csvContent)
-  const link = document.createElement('a')
-  link.setAttribute('href', encodedUri)
-  link.setAttribute('download', `Laporan_Absensi_${new Date().toISOString().split('T')[0]}.csv`)
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
+  try {
+    const response = await $fetch(`/api/presensi?kelas=${encodeURIComponent(selectedKelas.value)}&tanggal_awal=${selectedDate.value}&tanggal_akhir=${selectedDate.value}`, {
+        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+    })
+    
+    if (response.success) {
+      siswaData.value = response.data
+      isFiltered.value = true
+    }
+  } catch (error) {
+    console.error('Error filtering:', error)
+    alert('Gagal memuat data laporan.')
+  }
 }
 
 const downloadPDF = () => {
-  const printWindow = window.open('', '_blank')
-  const tanggalFormat = new Date().toLocaleDateString('id-ID')
-
-  let tableRows = ''
-  siswaData.value.forEach((siswa, index) => {
-    tableRows += `<tr>
-      <td>${index + 1}</td>
-      <td>${siswa.nis}</td>
-      <td>${siswa.nama}</td>
-      <td>${siswa.kelas}</td>
-      <td>${siswa.jurusan}</td>
-      <td>${siswa.hadir}</td>
-      <td>${siswa.sakit}</td>
-      <td>${siswa.izin}</td>
-      <td>${siswa.alpha}</td>
-    </tr>`
-  })
-
-  const style =
-    'body{font-family:Arial,sans-serif;padding:40px}h1{font-size:16px;color:#0A1175;margin:5px 0}p{font-size:12px;color:#666;margin:3px 0}h2{text-align:center;font-size:14px;font-weight:bold;color:#0A1175;margin:20px 0}.header{text-align:center;border-bottom:3px solid #0A1175;padding-bottom:20px;margin-bottom:30px}.info{font-size:12px;margin-bottom:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}table{width:100%;border-collapse:collapse;font-size:11px}th{background:#0A1175;color:white;padding:10px;text-align:left;border:1px solid #0A1175}td{padding:8px;border:1px solid #ddd}tr:nth-child(even){background:#f9f9f9}.signature{margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:40px;font-size:11px;text-align:center}.sig-name{margin-top:40px;font-weight:bold}'
-
-  const script =
-    'window.addEventListener(String.fromCharCode(108,111,97,100),function(){setTimeout(function(){window.print()},250)})'
-
-  const htmlContent = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Laporan Absensi</title><style>${style}</style></head><body><div class="header"><h1>PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</h1><h1>DINAS PENDIDIKAN</h1><h1>Sekolah Menengah Kejuruan (SMK) Negeri 71 Jakarta</h1><p>Jl. Komplek Kehakiman Blok E Gambir, Jakarta Pusat</p></div><h2>Absensi Siswa Tahun 2025/2026</h2><div class="info"><div><strong>Kelas:</strong> ${selectedKelas.value || '-'}</div><div><strong>Wali Kelas:</strong> Mudiya Sirngaih, S.Kom</div><div><strong>Jurusan:</strong> ${selectedJurusan.value || '-'}</div><div><strong>Tanggal:</strong> ${selectedDate.value || tanggalFormat}</div></div><table><thead><tr><th>No</th><th>NIS</th><th>Nama Siswa</th><th>Kelas</th><th>Jurusan</th><th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpha</th></tr></thead><tbody>${tableRows}</tbody></table><div class="signature"><div><p>Mengetahui:</p><div class="sig-name">Kepala Sekolah</div><p style="font-size:10px;margin-top:5px;">NIP 19680922200903001</p></div><div><p>Mengetahui:</p><div class="sig-name">Wali Kelas</div><p style="font-size:10px;margin-top:5px;">NIP 19600401202503009</p></div></div><${'script'}>${script}<${'/script'}></body></html>`
-
-  printWindow.document.write(htmlContent)
-  printWindow.document.close()
+  if (!selectedKelas.value || !selectedDate.value) {
+    alert('Harap pilih kelas dan tanggal terlebih dahulu.')
+    return
+  }
+  const url = `${useRuntimeConfig().public.apiBase}/presensi/export-pdf?kelas=${encodeURIComponent(selectedKelas.value)}&tanggal=${selectedDate.value}`
+  window.open(url, '_blank')
 }
 
 const handleLogout = () => {

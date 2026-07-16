@@ -13,13 +13,17 @@ return new class extends Migration
     {
         Schema::create('attendance_scans', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('session_id')->nullable();
+            $table->string('session_id', 19)->nullable();
             $table->string('code')->nullable();
             $table->string('nis');
             $table->string('kelas');
+            $table->string('jurusan')->nullable();
             $table->string('nama');
             $table->enum('status', ['Hadir', 'Sakit', 'Izin', 'Alpha'])->default('Hadir');
             $table->timestamp('waktu_absen');
+            $table->string('latitude', 100)->nullable();
+            $table->string('longitude', 100)->nullable();
+            $table->string('distance', 100)->nullable();
             $table->timestamps();
 
             $table->index('session_id', 'nis');

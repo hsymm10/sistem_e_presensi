@@ -13,7 +13,7 @@
           <div class="relative h-full min-h-[500px]">
             <img
               src="/baground.png"
-              alt="SMK N 71 Jakarta"
+              alt="SMK Negeri 71 Jakarta"
               class="w-full h-full object-cover"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-blue-600/30 to-transparent"></div>
@@ -38,7 +38,7 @@
           </div>
 
           <h2 class="text-3xl font-bold text-blue-600 mb-2">
-            E- Absensi Siswa
+            E-Presensi
           </h2>
           <h3 class="text-xl font-semibold text-blue-800 mb-10">
             Login Operator

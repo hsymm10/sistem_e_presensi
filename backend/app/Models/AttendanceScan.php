@@ -11,8 +11,11 @@ class AttendanceScan extends Model
         'nis',
         'nama',
         'kelas',
+        'jurusan',
         'status',
+        'keterangan',
         'waktu_absen', // Pastikan ini ada
+        'jam_keluar',
         'latitude',
         'longitude',
         'distance',

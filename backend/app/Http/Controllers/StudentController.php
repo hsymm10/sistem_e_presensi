@@ -29,66 +29,188 @@ class StudentController extends Controller
 
     public function presensi(Request $request)
     {
-        // 1. VALIDASI DATA MASUK
+        // 1. CEK MODE TELAT (DARI GURU PIKET)
+        if ($request->has('mode_telat') && $request->mode_telat) {
+            $request->validate([
+                'nis' => 'required|exists:students,nis',
+                'status' => 'required',
+                'keterangan' => 'nullable|string'
+            ]);
+
+            $student = \App\Models\Student::where('nis', $request->nis)->first();
+            
+            // Cek sudah presensi hari ini
+            $today = now()->toDateString();
+            $exists = AttendanceScan::where('nis', $request->nis)
+                        ->whereDate('waktu_absen', $today)
+                        ->exists();
+            
+            if ($exists) {
+                return response()->json(['success' => false, 'message' => 'Siswa sudah presensi hari ini.'], 409);
+            }
+
+            $presensi = AttendanceScan::create([
+                'session_id' => 'PIKET-' . $today,
+                'nis' => $student->nis,
+                'nama' => $student->nama,
+                'kelas' => $student->kelas,
+                'jurusan' => $student->jurusan ?? '',
+                'status' => ucfirst($request->status),
+                'keterangan' => $request->keterangan,
+                'waktu_absen' => now(),
+                'latitude' => $request->latitude ?? '0',
+                'longitude' => $request->longitude ?? '0',
+                'distance' => $request->distance ?? 0,
+            ]);
+
+            return response()->json(['success' => true, 'message' => 'Keterlambatan berhasil dicatat!', 'data' => $presensi]);
+        }
+
+        // 2. VALIDASI DATA MASUK (NORMAL SCAN)
         $validated = $request->validate([
-            // CATATAN: 'exists:attendance_sessions,code' berarti mencari di kolom 'code' (bukan 'id')
             'session_id' => 'required|exists:attendance_sessions,code', 
             'nis' => 'required|exists:students,nis',
-            'nama' => 'required|string',
-            'kelas' => 'required|string',
-            'status' => 'required|in:hadir,izin,sakit,alpha', // Contoh batasan status
-            'waktu_absen' => 'required|date',
-            'latitude' => 'required|numeric',
-            'longitude' => 'required|numeric',
-            'distance' => 'required|numeric',
+            'nama' => 'nullable|string',
+            'kelas' => 'nullable|string',
+            'status' => 'nullable', 
+            'waktu_absen' => 'nullable',
+            'latitude' => 'nullable',
+            'longitude' => 'nullable',
+            'distance' => 'nullable',
         ]);
+
+        $student = \App\Models\Student::where('nis', $validated['nis'])->first();
+
+        // Inject default values if missing
+        $validated['nama'] = $validated['nama'] ?? $student->nama;
+        $validated['kelas'] = $validated['kelas'] ?? $student->kelas;
+        $validated['jurusan'] = $student->jurusan ?? '';
+        $validated['status'] = $validated['status'] ?? 'hadir';
+        $validated['waktu_absen'] = $validated['waktu_absen'] ?? now()->toIso8601String();
+        $validated['latitude'] = $validated['latitude'] ?? '-6.1988';
+        $validated['longitude'] = $validated['longitude'] ?? '106.9258';
+        $validated['distance'] = $validated['distance'] ?? 0;
         
-        // 2. VERIFIKASI SISWA & SESI
-        // Karena `session_id` dari frontend adalah 'code' sesi, kita harus mencari ID sesi yang sebenarnya
+        // 3. VERIFIKASI SISWA & SESI
         $session = AttendanceSession::where('code', $validated['session_id'])->first();
 
-        // Jika sesi tidak ditemukan (walaupun sudah divalidasi exists), atau sudah berakhir
         if (!$session) {
              return response()->json(['message' => 'Kode sesi tidak valid atau tidak ditemukan.'], 404);
         }
 
-        $tanggalPresensi = Carbon::parse($validated['waktu_absen'])->toDateString();
-        $startOfDay = Carbon::parse($tanggalPresensi)->startOfDay(); // Contoh: 2025-12-04 00:00:00
-        $endOfDay = Carbon::parse($tanggalPresensi)->endOfDay();
+        $now = now();
+        $startOfDay = $now->copy()->startOfDay();
+        $endOfDay = $now->copy()->endOfDay();
 
-        $sudahPresensiHariIni = AttendanceScan::where('nis', $validated['nis'])
-                                     ->whereBetween('waktu_absen', [$startOfDay, $endOfDay]) // <-- Cek dalam rentang tanggal hari ini
-                                     ->exists();
+        // Cari data presensi siswa hari ini
+        $existingPresensi = AttendanceScan::where('nis', $validated['nis'])
+                                     ->whereBetween('waktu_absen', [$startOfDay, $endOfDay])
+                                     ->first();
 
-        if ($sudahPresensiHariIni) {
-            // BATALKAN dan kirim response error
+        $tipeSesi = $session->tipe_sesi ?? 'Masuk';
+
+        if ($tipeSesi === 'Keluar') {
+            // Sesi Jam Keluar (Presensi Pulang)
+            if ($existingPresensi && $existingPresensi->jam_keluar) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Anda sudah melakukan presensi pulang hari ini.',
+                    'error_code' => 'DOUBLE_PRESENSI_PULANG'
+                ], 409);
+            }
+
+            if ($existingPresensi) {
+                // Update record yang sudah ada (dari presensi masuk)
+                $existingPresensi->update([
+                    'jam_keluar' => $now->format('H:i:s')
+                ]);
+                $presensi = $existingPresensi;
+            } else {
+                // Jika belum presensi masuk, buat record baru
+                $presensi = AttendanceScan::create([
+                    'nis'        => $validated['nis'],
+                    'nama'       => $validated['nama'],
+                    'kelas'      => $validated['kelas'],
+                    'jurusan'    => $validated['jurusan'],
+                    'status'     => 'Hadir',
+                    'waktu_absen'=> $now,
+                    'jam_keluar' => $now->format('H:i:s'),
+                    'latitude'   => $validated['latitude'],
+                    'longitude'  => $validated['longitude'],
+                    'distance'   => $validated['distance'],
+                    'session_id' => $session->code,
+                ]);
+            }
+
             return response()->json([
-                'success' => false,
-                'message' => 'Anda sudah melakukan presensi hari ini pada tanggal ' . $tanggalPresensi . '. Presensi dibatalkan.',
-                'error_code' => 'DOUBLE_PRESENSI_HARIAN'
-            ], 409); // Menggunakan status 409 Conflict
-        }
-        
-        // 4. Proses Sesi (Hanya jika belum presensi hari ini)
-        $session = AttendanceSession::where('code', $validated['session_id'])->first();
+                'success' => true,
+                'message' => 'Presensi pulang berhasil dicatat!',
+                'data' => $presensi
+            ], 200);
 
-        if (!$session) {
-             return response()->json(['message' => 'Kode sesi tidak valid atau tidak ditemukan.'], 404);
-        }
-        
-        // Ubah data yang divalidasi agar sesuai dengan kolom database
-        $dataToCreate = array_merge($validated, [
-            // Ganti session_id yang berupa CODE menjadi ID database yang benar
-            'session_id' => $session->code, 
-            // Kolom lain jika ada penyesuaian (misal waktu_absen diubah ke kolom created_at atau waktu_scan)
-        ]);
+        } else {
+            // Sesi Jam Masuk (Presensi Datang)
+            if ($existingPresensi) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Anda sudah melakukan presensi masuk hari ini.',
+                    'error_code' => 'DOUBLE_PRESENSI_HARIAN'
+                ], 409);
+            }
 
-        $presensi = AttendanceScan::create($dataToCreate);
+            // Tentukan Status Final
+            $finalStatus = ucfirst($validated['status']);
+            $keterangan = null;
+
+            // Hanya override jika sesi dikategorikan sebagai sesi telat oleh guru piket
+            if ($session->status_session === 'Telat') {
+                $finalStatus = 'Telat';
+                $keterangan = $session->keterangan ?? 'Terlambat (Sesi Telat)';
+            }
+            
+            $presensi = AttendanceScan::create([
+                'nis'        => $validated['nis'],
+                'nama'       => $validated['nama'],
+                'kelas'      => $validated['kelas'],
+                'jurusan'    => $validated['jurusan'],
+                'status'     => $finalStatus,
+                'keterangan' => $keterangan,
+                'waktu_absen'=> $now,
+                'latitude'   => $validated['latitude'],
+                'longitude'  => $validated['longitude'],
+                'distance'   => $validated['distance'],
+                'session_id' => $session->code,
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => $finalStatus === 'Telat' ? 'Presensi masuk berhasil dicatat (Terlambat)!' : 'Presensi masuk berhasil dicatat!',
+                'data' => $presensi
+            ], 200);
+        }
+    }
+
+    public function getTelatHariIni(Request $request)
+    {
+        $tanggal = $request->input('tanggal', today()->toDateString());
+        $start = \Carbon\Carbon::parse($tanggal)->startOfDay();
+        $end = \Carbon\Carbon::parse($tanggal)->endOfDay();
+
+        $data = AttendanceScan::whereBetween('waktu_absen', [$start, $end])
+            ->whereIn('status', ['Telat', 'telat', 'Terlambat'])
+            ->orderByDesc('waktu_absen')
+            ->get();
 
         return response()->json([
             'success' => true,
-            'message' => 'Presensi berhasil dicatat!',
-            'data' => $presensi
-        ], 200);
+            'data' => $data->map(function($item) {
+                return [
+                    'nama' => $item->nama,
+                    'kelas' => $item->kelas,
+                    'alasan' => $item->keterangan ?? '-',
+                    'waktu' => $item->waktu_absen->format('H:i')
+                ];
+            })
+        ]);
     }
 }

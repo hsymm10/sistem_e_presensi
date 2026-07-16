@@ -12,6 +12,8 @@ class QrSession extends Model
         'size',
         'expiry_time',
         'is_active',
+        'status_session',
+        'keterangan',
         'generated_by',
     ];
 }

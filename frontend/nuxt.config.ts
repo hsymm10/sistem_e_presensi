@@ -1,22 +1,24 @@
 export default defineNuxtConfig({
+  modules: ['@nuxt/icon'],
+  icon: {
+    provider: 'iconify',
+    serverBundle: 'remote',
+  },
   devServer: {
     port: 3000,
-    host: '0.0.0.0'
-  },
-
-    // Proxy API ke Laravel backend
-  nitro: {
-    routeRules: {
-      '/api/**': { 
-        proxy: 'http://127.0.0.1:8001/api/**'  // Laravel port 8001
-      }
+    host: '0.0.0.0',
+    https: {
+      key: './certs/server.key',
+      cert: './certs/server.crt'
     }
   },
+
+
 
   runtimeConfig: {
     public: {
 
-      apiBase: "http://127.0.0.1:8001/api",
+      apiBase: "/api",
     },
   },
 

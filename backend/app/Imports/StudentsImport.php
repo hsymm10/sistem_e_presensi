@@ -11,18 +11,30 @@ class StudentsImport implements ToModel, WithHeadingRow, WithValidation
 {
     public function model(array $row)
     {
-        return new Student([
-            'nis'   => $row['nis'],
-            'nama'  => trim($row['nama']),
-            'kelas' => $row['kelas'],
-            'jurusan' => explode(" ", $row['kelas'])[1]
-        ]);
+        $kelas = trim($row['kelas']);
+        $jurusan = $row['jurusan'] ?? '-';
+        
+        // Auto-detect if jurusan is empty or '-'
+        if ($jurusan === '-' || empty($jurusan)) {
+            if (stripos($kelas, 'RPL') !== false) $jurusan = 'RPL';
+            elseif (stripos($kelas, 'Animasi') !== false || stripos($kelas, 'ANM') !== false) $jurusan = 'Animasi';
+            elseif (stripos($kelas, 'DKV') !== false) $jurusan = 'DKV';
+        }
+
+        return Student::updateOrCreate(
+            ['nis' => $row['nis']],
+            [
+                'nama'    => trim($row['nama']),
+                'kelas'   => $kelas,
+                'jurusan' => $jurusan
+            ]
+        );
     }
 
     public function rules(): array
     {
         return [
-            'nis'   => 'required|unique:students,nis',
+            'nis'   => 'required', // Hapus unique agar bisa update
             'nama'  => 'required|string|max:255',
             'kelas' => 'required|string|max:20',
         ];

@@ -28,6 +28,9 @@ class QrSessionController extends Controller
             'start_time' => 'required|date_format:Y-m-d H:i:s', // Format dari FE: YYYY-MM-DD HH:MM:SS
             'end_time'   => 'required|date_format:Y-m-d H:i:s|after:start_time',
             'created_by' => 'required|integer|exists:users,id', // ID operator
+            'status_session' => 'nullable|string',
+            'tipe_sesi' => 'nullable|string|in:Masuk,Keluar',
+            'keterangan' => 'nullable|string',
             // Optional: Anda bisa tambahkan validasi untuk lokasi geofence sekolah di sini jika ada
         ]);
         
@@ -41,6 +44,9 @@ class QrSessionController extends Controller
                 'url' => $request->url,
                 'start_time' => $request->start_time,
                 'end_time' => $request->end_time,
+                'status_session' => $request->status_session ?? 'Normal',
+                'tipe_sesi' => $request->tipe_sesi ?? 'Masuk',
+                'keterangan' => $request->keterangan,
                 'created_by' => $request->created_by,
             ]);
 

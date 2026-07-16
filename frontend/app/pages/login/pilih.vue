@@ -29,17 +29,17 @@
             Selamat Datang di
           </h1>
           <h2 class="text-2xl font-bold text-blue-600 mb-1">
-            E- Absensi Siswa
+            E-Presensi
           </h2>
           <h3 class="text-xl font-bold text-blue-700 mb-5">
-            SMK N 71 JAKARTA
+            SMK NEGERI 71 JAKARTA
           </h3>
           <p class="text-gray-600 mb-6 text-sm">
             Silahkan Login Sebagai:
           </p>
 
           <!-- Login Buttons (Siap diisi gambar custom) -->
-          <div class="flex gap-6 justify-center">
+          <div class="flex flex-wrap gap-4 sm:gap-6 justify-center">
             <!-- Operator Button -->
             <NuxtLink to="/login/operator" class="flex flex-col items-center group">
               <div class="w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center mb-3 border-2 border-blue-100 overflow-hidden">
@@ -59,10 +59,16 @@
             <!-- Guru Piket Button -->
             <NuxtLink to="/login/guru-piket" class="flex flex-col items-center group">
               <div class="w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center mb-3 border-2 border-gray-600 overflow-hidden">
-                <!-- Ganti src dengan ikon guru piket -->
                 <img src="/guru-piket.png" alt="Guru Piket" class="w-12 h-12 object-contain" />
               </div>
               <span class="text-sm font-medium text-gray-700">Guru Piket</span>
+            </NuxtLink>
+            <!-- Guru Mapel Button -->
+            <NuxtLink to="/login/guru" class="flex flex-col items-center group">
+              <div class="w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center mb-3 border-2 border-purple-200 overflow-hidden">
+                <img src="/guru-piket.png" alt="Guru Mapel" class="w-12 h-12 object-contain" />
+              </div>
+              <span class="text-sm font-medium text-gray-700">Guru Mapel</span>
             </NuxtLink>
           </div>
         </div>

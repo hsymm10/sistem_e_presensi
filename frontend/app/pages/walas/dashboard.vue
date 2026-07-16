@@ -5,44 +5,46 @@
       <div class="pt-8 pb-4 px-5">
         <div class="flex flex-col items-center">
           <img src="/logo_sklh.png" alt="Logo" class="w-24 h-24 mb-3 rounded-lg"/>
-          <h1 class="text-white text-2xl font-extrabold text-center leading-tight">E-Absensi Siswa</h1>
-          <p class="text-blue-200 text-lg font-semibold mt-2">SMK N 71 Jakarta</p>
+          <h1 class="text-white text-2xl font-black text-center leading-tight">E-Presensi</h1>
+          <p class="text-blue-200 text-lg font-semibold mt-2">SMK Negeri 71 Jakarta</p>
         </div>
       </div>
       
       <nav class="flex-1 pt-6 space-y-1.5 pr-0 relative">
         <NuxtLink 
           to="/walas/dashboard"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium relative z-20"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold relative z-20"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
-          <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/>
-          </svg>
+          <Icon name="lucide:layout-dashboard" class="w-6 h-6 flex-shrink-0" />
           <span>Dashboard</span>
         </NuxtLink>
         
         <NuxtLink 
           to="/walas/absensi-siswa"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
-          <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="4" width="18" height="18" rx="2"/>
-            <path d="M16 2v4M8 2v4M3 10h18"/>
-          </svg>
+          <Icon name="lucide:calendar" class="w-6 h-6 flex-shrink-0" />
           <span>Absensi Siswa</span>
         </NuxtLink>
         
         <NuxtLink 
           to="/walas/laporan"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
-          <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M9 17v-6M13 17v-8M17 17V7M3 3h18v18H3z"/>
-          </svg>
+          <Icon name="lucide:file-text" class="w-6 h-6 flex-shrink-0" />
           <span>Laporan</span>
+        </NuxtLink>
+
+        <NuxtLink 
+          to="/walas/statistik"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
+        >
+          <Icon name="lucide:bar-chart-3" class="w-6 h-6 flex-shrink-0" />
+          <span>Statistik Kehadiran</span>
         </NuxtLink>
       </nav>
       
@@ -51,9 +53,7 @@
           @click="handleLogout"
           class="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-full transition-all text-lg"
         >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
-          </svg>
+          <Icon name="lucide:log-out" class="w-6 h-6" />
           Logout
         </button>
       </div>
@@ -71,8 +71,8 @@
         <h1 class="text-lg font-bold text-gray-800 lg:hidden">Dashboard Wali Kelas</h1>
         <div class="flex items-center gap-3 ml-auto">
           <div class="text-right hidden sm:block">
-            <p class="text-sm font-bold text-gray-800">Wali Kelas</p>
-            <p class="text-xs text-gray-500">{{ statistikData.kelasInfo }}</p>
+            <p class="text-sm font-bold text-gray-800">{{ userObj?.name || 'Wali Kelas' }}</p>
+            <p class="text-xs text-blue-600 font-bold">Wali Kelas {{ statistikData.kelasInfo }}</p>
           </div>
           <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center overflow-hidden border-2 border-blue-600">
             <img src="/walas.png" alt="Wali Kelas" class="w-full h-full object-cover"/>
@@ -88,8 +88,8 @@
             <div class="flex justify-between items-start mb-4">
               <div class="flex flex-col items-start flex-1">
                 <img src="/logo_sklh.png" alt="Logo" class="w-16 h-16 mb-3 rounded-lg"/>
-                <h1 class="text-white text-xl font-extrabold">E-Absensi Siswa</h1>
-                <p class="text-blue-200 text-sm font-semibold mt-1">SMK N 71 Jakarta</p>
+                <h1 class="text-white text-xl font-black">E-Presensi</h1>
+                <p class="text-blue-200 text-sm font-semibold mt-1">SMK Negeri 71 Jakarta</p>
               </div>
               <button @click="closeMobileMenu" class="text-white p-2 hover:bg-blue-800 rounded-lg">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -103,8 +103,8 @@
             <NuxtLink 
               to="/walas/dashboard" 
               @click="closeMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/>
@@ -115,8 +115,8 @@
             <NuxtLink 
               to="/walas/absensi-siswa" 
               @click="closeMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <rect x="3" y="4" width="18" height="18" rx="2"/>
@@ -128,13 +128,20 @@
             <NuxtLink 
               to="/walas/laporan" 
               @click="closeMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M9 17v-6M13 17v-8M17 17V7M3 3h18v18H3z"/>
               </svg>
               <span>Laporan</span>
+            </NuxtLink>
+
+            <NuxtLink to="/walas/statistik" @click="closeMobileMenu"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8v8m-4-5v5m-4-2v2M3 20h18"/></svg>
+              <span>Statistik Kehadiran</span>
             </NuxtLink>
           </nav>
         </div>
@@ -158,48 +165,60 @@
           <!-- Header -->
           <div class="mb-6">
             <h2 class="text-2xl lg:text-3xl font-bold text-gray-800 mb-2">Selamat Datang di Dashboard</h2>
-            <p class="text-sm lg:text-base text-gray-600">Absensi SMK N 71 JAKARTA</p>
+            <p class="text-sm lg:text-base text-gray-600">Absensi SMK NEGERI 71 JAKARTA</p>
           </div>
 
           <!-- Statistik Cards -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <!-- Card Hadir -->
-            <div class="bg-gradient-to-b from-green-100 to-green-50 rounded-2xl p-6 shadow-md border-2 border-green-200 hover:shadow-lg transition-all">
+            <div @click="navigateTo('/walas/absensi-siswa')" class="bg-white rounded-2xl p-6 shadow-md border border-emerald-100 hover:border-emerald-300 transition-all cursor-pointer hover:scale-105 group">
               <div class="text-center">
-                <p class="text-sm font-semibold text-gray-700 mb-2">Siswa Hadir</p>
-                <p class="text-5xl font-bold text-green-700">{{ statistikData.totalHadir }}</p>
-                <p class="text-base font-semibold text-green-600 mt-2">{{ chartData.hadir.toFixed(1) }}%</p>
-                <div class="text-4xl mt-3">✓</div>
+                <p class="text-sm font-bold text-gray-500 uppercase tracking-tight mb-2">Siswa Hadir</p>
+                <p class="text-5xl font-black text-emerald-600">{{ statistikData.totalHadir }}</p>
+                <p class="text-base font-bold text-emerald-500 mt-2">{{ chartData.hadir.toFixed(1) }}%</p>
+                <div class="text-4xl mt-3 text-emerald-500 group-hover:scale-110 transition-transform">
+                  <Icon name="lucide:check-circle" />
+                </div>
+                <p class="text-xs text-blue-600 font-bold mt-2">Lihat Rincian ➔</p>
               </div>
             </div>
 
             <!-- Card Sakit -->
-            <div class="bg-gradient-to-b from-yellow-100 to-yellow-50 rounded-2xl p-6 shadow-md border-2 border-yellow-200 hover:shadow-lg transition-all">
+            <div @click="navigateTo('/walas/absensi-siswa')" class="bg-white rounded-2xl p-6 shadow-md border border-amber-100 hover:border-amber-300 transition-all cursor-pointer hover:scale-105 group">
               <div class="text-center">
-                <p class="text-sm font-semibold text-gray-700 mb-2">Siswa Sakit</p>
-                <p class="text-5xl font-bold text-yellow-700">{{ statistikData.totalSakit }}</p>
-                <p class="text-base font-semibold text-yellow-600 mt-2">{{ chartData.sakit.toFixed(1) }}%</p>
-                <div class="text-4xl mt-3">🏥</div>
+                <p class="text-sm font-bold text-gray-500 uppercase tracking-tight mb-2">Siswa Sakit</p>
+                <p class="text-5xl font-black text-amber-600">{{ statistikData.totalSakit }}</p>
+                <p class="text-base font-bold text-amber-500 mt-2">{{ chartData.sakit.toFixed(1) }}%</p>
+                <div class="text-4xl mt-3 text-amber-500 group-hover:scale-110 transition-transform">
+                  <Icon name="lucide:hospital" />
+                </div>
+                <p class="text-xs text-blue-600 font-bold mt-2">Lihat Rincian ➔</p>
               </div>
             </div>
 
             <!-- Card Izin -->
-            <div class="bg-gradient-to-b from-blue-100 to-blue-50 rounded-2xl p-6 shadow-md border-2 border-blue-200 hover:shadow-lg transition-all">
+            <div @click="navigateTo('/walas/absensi-siswa')" class="bg-white rounded-2xl p-6 shadow-md border border-blue-100 hover:border-blue-300 transition-all cursor-pointer hover:scale-105 group">
               <div class="text-center">
-                <p class="text-sm font-semibold text-gray-700 mb-2">Siswa Izin</p>
-                <p class="text-5xl font-bold text-blue-700">{{ statistikData.totalIzin }}</p>
-                <p class="text-base font-semibold text-blue-600 mt-2">{{ chartData.izin.toFixed(1) }}%</p>
-                <div class="text-4xl mt-3">📝</div>
+                <p class="text-sm font-bold text-gray-500 uppercase tracking-tight mb-2">Siswa Izin</p>
+                <p class="text-5xl font-black text-blue-600">{{ statistikData.totalIzin }}</p>
+                <p class="text-base font-bold text-blue-500 mt-2">{{ chartData.izin.toFixed(1) }}%</p>
+                <div class="text-4xl mt-3 text-blue-500 group-hover:scale-110 transition-transform">
+                  <Icon name="lucide:file-text" />
+                </div>
+                <p class="text-xs text-blue-600 font-bold mt-2">Lihat Rincian ➔</p>
               </div>
             </div>
 
             <!-- Card Alpa -->
-            <div class="bg-gradient-to-b from-red-100 to-red-50 rounded-2xl p-6 shadow-md border-2 border-red-200 hover:shadow-lg transition-all">
+            <div @click="navigateTo('/walas/absensi-siswa')" class="bg-white rounded-2xl p-6 shadow-md border border-red-100 hover:border-red-300 transition-all cursor-pointer hover:scale-105 group">
               <div class="text-center">
-                <p class="text-sm font-semibold text-gray-700 mb-2">Siswa Alpa</p>
-                <p class="text-5xl font-bold text-red-700">{{ statistikData.totalAlpha }}</p>
-                <p class="text-base font-semibold text-red-600 mt-2">{{ chartData.alpha.toFixed(1) }}%</p>
-                <div class="text-4xl mt-3">✕</div>
+                <p class="text-sm font-bold text-gray-500 uppercase tracking-tight mb-2">Siswa Alpa</p>
+                <p class="text-5xl font-black text-red-600">{{ statistikData.totalAlpha }}</p>
+                <p class="text-base font-bold text-red-500 mt-2">{{ chartData.alpha.toFixed(1) }}%</p>
+                <div class="text-4xl mt-3 text-red-500 group-hover:scale-110 transition-transform">
+                  <Icon name="lucide:x-circle" />
+                </div>
+                <p class="text-xs text-blue-600 font-bold mt-2">Lihat Rincian ➔</p>
               </div>
             </div>
           </div>
@@ -210,10 +229,10 @@
             <div class="lg:col-span-1 bg-white rounded-2xl shadow-lg p-6 border border-gray-200">
               <h3 class="text-lg font-bold text-gray-800 mb-6">Total Siswa</h3>
               <div class="flex flex-col items-center">
-                <div class="w-32 h-32 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-lg">
+                <div class="w-32 h-32 rounded-full bg-blue-700 flex items-center justify-center shadow-lg border-4 border-white">
                   <div class="text-center">
-                    <p class="text-4xl font-bold text-white">{{ statistikData.total }}</p>
-                    <p class="text-sm text-blue-100 mt-1">Siswa</p>
+                    <p class="text-4xl font-black text-white">{{ statistikData.total }}</p>
+                    <p class="text-sm text-blue-100 mt-1 font-bold">Siswa</p>
                   </div>
                 </div>
                 <div class="mt-6 w-full space-y-3">
@@ -243,7 +262,7 @@
               <div class="flex items-end justify-around h-64 gap-4">
                 <!-- Bar Hadir -->
                 <div class="flex flex-col items-center flex-1">
-                  <div class="relative w-full flex items-end justify-center h-full">
+                  <div class="relative w-full flex items-end justify-center h-48">
                     <div class="w-12 bg-green-500 rounded-t-lg shadow-lg" :style="{ height: Math.max(chartData.hadir, 5) + '%' }"></div>
                   </div>
                   <p class="text-sm font-bold text-green-700 mt-3">Hadir</p>
@@ -252,7 +271,7 @@
 
                 <!-- Bar Sakit -->
                 <div class="flex flex-col items-center flex-1">
-                  <div class="relative w-full flex items-end justify-center h-full">
+                  <div class="relative w-full flex items-end justify-center h-48">
                     <div class="w-12 bg-yellow-500 rounded-t-lg shadow-lg" :style="{ height: Math.max(chartData.sakit, 5) + '%' }"></div>
                   </div>
                   <p class="text-sm font-bold text-yellow-700 mt-3">Sakit</p>
@@ -261,7 +280,7 @@
 
                 <!-- Bar Izin -->
                 <div class="flex flex-col items-center flex-1">
-                  <div class="relative w-full flex items-end justify-center h-full">
+                  <div class="relative w-full flex items-end justify-center h-48">
                     <div class="w-12 bg-blue-500 rounded-t-lg shadow-lg" :style="{ height: Math.max(chartData.izin, 5) + '%' }"></div>
                   </div>
                   <p class="text-sm font-bold text-blue-700 mt-3">Izin</p>
@@ -270,7 +289,7 @@
 
                 <!-- Bar Alpha -->
                 <div class="flex flex-col items-center flex-1">
-                  <div class="relative w-full flex items-end justify-center h-full">
+                  <div class="relative w-full flex items-end justify-center h-48">
                     <div class="w-12 bg-red-500 rounded-t-lg shadow-lg" :style="{ height: Math.max(chartData.alpha, 5) + '%' }"></div>
                   </div>
                   <p class="text-sm font-bold text-red-700 mt-3">Alpa</p>
@@ -328,7 +347,7 @@
                 </div>
                 <div>
                   <p class="text-sm text-gray-600">Pengaturan</p>
-                  <p class="text-lg font-bold text-gray-800">Sistem E-Absensi</p>
+                  <p class="text-lg font-bold text-gray-800">Sistem E-Presensi</p>
                 </div>
               </div>
             </a>
@@ -340,53 +359,78 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import axios from 'axios'
 
 const mobileMenuOpen = ref(false)
+const myKelas = ref('')
+const userObj = ref(null)
+const stats = ref({
+  hadir: 0,
+  telat: 0,
+  sakit: 0,
+  izin: 0,
+  alpha: 0,
+  total_siswa: 0
+})
 
-// Data dari Absensi Siswa
-const siswaList = ref([
-  { nis: '001', nama: 'Ade Citra Hasnaning Sutrisno', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-  { nis: '002', nama: 'Aditya Bayu Pratama', status: 'Hadir', jamMasuk: '07:05', jamKeluar: '14:00', keterangan: '' },
-  { nis: '003', nama: 'Ahmad Ari Santosa', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-  { nis: '004', nama: 'Alfira Dwi Putri', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-  { nis: '005', nama: 'Aliya Azzahra', status: 'Sakit', jamMasuk: '', jamKeluar: '', keterangan: 'Pilek' },
-  { nis: '006', nama: 'Andika Pratama', status: 'Izin', jamMasuk: '', jamKeluar: '', keterangan: 'Acara Keluarga' },
-  { nis: '007', nama: 'Anggela Meike Saputri', status: 'Terlambat', jamMasuk: '07:30', jamKeluar: '14:00', keterangan: 'Terlambat Masuk' },
-  { nis: '008', nama: 'Anita Rahmadani', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-  { nis: '009', nama: 'Budi Santoso', status: 'Alpha', jamMasuk: '', jamKeluar: '', keterangan: '' },
-  { nis: '010', nama: 'Citra Dewi', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-  { nis: '011', nama: 'Diana Putri', status: 'Sakit', jamMasuk: '', jamKeluar: '', keterangan: 'Demam' },
-  { nis: '012', nama: 'Eka Prasetya', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-])
+const fetchStats = async () => {
+  if (!myKelas.value) return
+  try {
+    const response = await axios.get(useRuntimeConfig().public.apiBase + `/operator/stats?kelas=${encodeURIComponent(myKelas.value)}`, {
+      headers: {
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      }
+    })
+    if (response.data.success) {
+      stats.value = response.data.stats
+    }
+  } catch (error) {
+    console.error('Error fetching stats:', error)
+  }
+}
 
 // Hitung statistik
 const statistikData = computed(() => {
-  const hadir = siswaList.value.filter(s => s.status === 'Hadir' || s.status === 'Terlambat').length
-  const sakit = siswaList.value.filter(s => s.status === 'Sakit').length
-  const izin = siswaList.value.filter(s => s.status === 'Izin').length
-  const alpha = siswaList.value.filter(s => s.status === 'Alpha').length
-  const total = siswaList.value.length
-
   return {
-    totalHadir: hadir,
-    totalSakit: sakit,
-    totalIzin: izin,
-    totalAlpha: alpha,
-    total: total,
-    kelasInfo: 'XI RPL 2'
+    totalHadir: stats.value.hadir + stats.value.telat,
+    totalSakit: stats.value.sakit || stats.value.izin_sakit || 0,
+    totalIzin: stats.value.izin || 0,
+    totalAlpha: stats.value.alpha,
+    total: stats.value.total_siswa,
+    kelasInfo: myKelas.value || 'Belum Ditugaskan'
   }
 })
 
 // Hitung persentase
 const chartData = computed(() => {
-  const total = statistikData.value.total
+  const total = statistikData.value.total || 1
   return {
     hadir: (statistikData.value.totalHadir / total) * 100,
     sakit: (statistikData.value.totalSakit / total) * 100,
     izin: (statistikData.value.totalIzin / total) * 100,
     alpha: (statistikData.value.totalAlpha / total) * 100
   }
+})
+
+let timer = null
+onMounted(() => {
+  const storedUser = JSON.parse(localStorage.getItem('user') || '{}')
+  const userRoles = typeof storedUser.roles === 'string' ? storedUser.roles : JSON.stringify(storedUser.roles || [])
+  if (!localStorage.getItem('token') || !userRoles.includes('walas')) {
+    localStorage.removeItem('user')
+    localStorage.removeItem('token')
+    navigateTo('/login/pilih')
+    return
+  }
+  userObj.value = storedUser
+  myKelas.value = storedUser.kelas || 'Belum Ditugaskan'
+  fetchStats()
+  timer = setInterval(fetchStats, 5000)
+})
+
+onUnmounted(() => {
+  if (timer) clearInterval(timer)
 })
 
 const toggleMobileMenu = () => {

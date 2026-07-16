@@ -4,9 +4,13 @@
 
 @layer components {
   .sidebar-link {
-  @apply text-white opacity-90 hover:bg-blue-900 hover:opacity-100 flex rounded-l-full my-1 cursor-pointer transition-all;
+    @apply text-white opacity-90 hover:bg-blue-900 hover:opacity-100 flex rounded-l-full my-1 cursor-pointer transition-all;
+  }
+  .sidebar-link-active {
+    @apply bg-white text-[#061D59] font-bold flex rounded-l-full shadow-md my-2 cursor-pointer border-l-4 border-[#3A7AFE] transition-all;
+  }
 }
-.sidebar-link-active {
-  @apply bg-white text-[#061D59] font-bold flex rounded-l-full shadow-md my-2 cursor-pointer border-l-4 border-[#3A7AFE] transition-all;
-}
+
+.menu-active {
+  position: relative !important;
 }

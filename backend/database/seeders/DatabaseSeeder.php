@@ -105,6 +105,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'maidya@gmail.com',
                 'password' => bcrypt('maidya123'),
                 'roles' => ['walas'],
+                'kelas' => 'XI RPL 2',
             ],
             [
                 'name' => 'Samuel Wicaksana',
@@ -140,7 +141,9 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Nurhayatul Fadilla',
                 'email' => 'fadilla@gmail.com',
                 'password' => bcrypt('fadilla123'),
-                'roles' => ['walas'],
+                'roles' => ['guru', 'walas'],
+                'kelas' => 'XI RPL 2',
+                'mapel' => 'MKK',
             ],
         ];
 

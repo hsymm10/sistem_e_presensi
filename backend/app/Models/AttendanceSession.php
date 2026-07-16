@@ -11,6 +11,9 @@ class AttendanceSession extends Model
         'url',
         'start_time',
         'end_time',
+        'status_session',
+        'tipe_sesi',
+        'keterangan',
         'created_by',
     ];
 }

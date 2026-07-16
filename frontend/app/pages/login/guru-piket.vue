@@ -13,7 +13,7 @@
           <div class="relative h-full min-h-[500px]">
             <img
               src="/baground.png"
-              alt="SMK N 71 Jakarta"
+              alt="SMK Negeri 71 Jakarta"
               class="w-full h-full object-cover"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-blue-600/30 to-transparent"></div>
@@ -38,7 +38,7 @@
           </div>
 
           <h2 class="text-3xl font-bold text-blue-600 mb-2">
-            E- Absensi Siswa
+            E-Presensi
           </h2>
           <h3 class="text-xl font-semibold text-blue-800 mb-10">
             Login Guru Piket
@@ -138,6 +138,33 @@
       </div>
     </div>
   </div>
+
+  <!-- Modal Pilih Dashboard (untuk guru multi-role) -->
+  <div v-if="showRoleModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-8 text-center">
+      <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Pilih Dashboard</h3>
+      <p class="text-sm text-gray-500 mb-6">Anda memiliki beberapa role. Pilih dashboard yang ingin dituju:</p>
+      <div class="space-y-3">
+        <button v-if="userRoles.includes('walas')" @click="$router.push('/walas/dashboard')"
+          class="w-full py-3 px-5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold transition-all flex items-center justify-center gap-2">
+          Dashboard Wali Kelas
+        </button>
+        <button v-if="userRoles.includes('guru')" @click="$router.push('/guru/dashboard')"
+          class="w-full py-3 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition-all flex items-center justify-center gap-2">
+          Dashboard Guru Mapel
+        </button>
+        <button v-if="userRoles.includes('guru_piket')" @click="$router.push('/guru_piket/dashboard')"
+          class="w-full py-3 px-5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold transition-all flex items-center justify-center gap-2">
+          Dashboard Guru Piket
+        </button>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup>
@@ -148,6 +175,27 @@ const router = useRouter()
 const username = ref('')
 const password = ref('')
 const showPassword = ref(false)
+const showRoleModal = ref(false)
+const userRoles = ref([])
+
+const redirectByRoles = (roles) => {
+  const hasWalas = roles.includes('walas')
+  const hasGuru = roles.includes('guru')
+  const hasGuruPiket = roles.includes('guru_piket')
+  const dashboardRoles = [hasWalas, hasGuru, hasGuruPiket].filter(Boolean)
+  if (dashboardRoles.length > 1) {
+    userRoles.value = roles
+    showRoleModal.value = true
+  } else if (hasGuruPiket) {
+    router.push('/guru_piket/dashboard')
+  } else if (hasWalas) {
+    router.push('/walas/dashboard')
+  } else if (hasGuru) {
+    router.push('/guru/dashboard')
+  } else {
+    router.push('/guru_piket/dashboard')
+  }
+}
 
 const login = async () => {
   if (username.value && password.value) {
@@ -156,9 +204,12 @@ const login = async () => {
         method: 'POST',
         body: { email: username.value, password: password.value }
       })
-      console.log('Login response:', response)
-      alert(response.message)
-      router.push('/guru_piket/dashboard')
+      localStorage.setItem('token', response.token)
+      localStorage.setItem('user', JSON.stringify(response.user))
+      const roles = Array.isArray(response.user.roles)
+        ? response.user.roles
+        : JSON.parse(response.user.roles || '[]')
+      redirectByRoles(roles)
     } catch (error) {
       console.error('Login error:', error)
       alert(error.data?.message || 'Login gagal')

@@ -5,16 +5,16 @@
       <div class="pt-8 pb-4 px-5">
         <div class="flex flex-col items-center">
           <img src="/logo_sklh.png" alt="Logo" class="w-24 h-24 mb-3 rounded-lg"/>
-          <h1 class="text-white text-2xl font-extrabold text-center leading-tight">E-Absensi Siswa</h1>
-          <p class="text-blue-200 text-lg font-semibold mt-2">SMK N 71 Jakarta</p>
+          <h1 class="text-white text-2xl font-black text-center leading-tight">E-Presensi</h1>
+          <p class="text-blue-200 text-lg font-semibold mt-2">SMK Negeri 71 Jakarta</p>
         </div>
       </div>
       
       <nav class="flex-1 pt-6 space-y-1.5 pr-0 relative">
         <NuxtLink 
           to="/walas/dashboard"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
           <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/>
@@ -24,8 +24,8 @@
         
         <NuxtLink 
           to="/walas/absensi-siswa"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
           <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="3" y="4" width="18" height="18" rx="2"/>
@@ -36,8 +36,8 @@
         
         <NuxtLink 
           to="/walas/laporan"
-          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-medium relative z-20"
-          active-class="menu-active bg-[#DFF7FF] text-[#0A1175] font-extrabold"
+          class="flex items-center gap-3 text-white py-3 pl-8 pr-5 rounded-l-full hover:bg-[#152490] transition-all text-lg font-bold relative z-20"
+          active-class="menu-active bg-[#DFF7FF] !text-[#0A1175] font-black"
         >
           <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M9 17v-6M13 17v-8M17 17V7M3 3h18v18H3z"/>
@@ -71,8 +71,8 @@
         <h1 class="text-lg lg:text-2xl font-bold text-gray-800">Laporan Absensi</h1>
         <div class="flex items-center gap-3">
           <div class="text-right hidden sm:block">
-            <p class="text-sm font-bold text-gray-800">Wali Kelas</p>
-            <p class="text-xs text-gray-500">XI RPL 2</p>
+            <p class="text-sm font-bold text-gray-800">{{ user.name || 'Wali Kelas' }}</p>
+            <p class="text-xs text-blue-600 font-bold">Wali Kelas {{ user.kelas || 'Belum Ditugaskan' }}</p>
           </div>
           <div class="w-10 lg:w-12 h-10 lg:h-12 bg-gray-300 rounded-full flex items-center justify-center overflow-hidden border-2 border-blue-600 flex-shrink-0">
             <img src="/walas.png" alt="Walas" class="w-full h-full object-cover"/>
@@ -88,8 +88,8 @@
             <div class="flex justify-between items-start mb-4">
               <div class="flex flex-col items-start flex-1">
                 <img src="/logo_sklh.png" alt="Logo" class="w-16 h-16 mb-3 rounded-lg"/>
-                <h1 class="text-white text-xl font-extrabold">E-Absensi Siswa</h1>
-                <p class="text-blue-200 text-sm font-semibold mt-1">SMK N 71 Jakarta</p>
+                <h1 class="text-white text-xl font-black">E-Presensi</h1>
+                <p class="text-blue-200 text-sm font-semibold mt-1">SMK Negeri 71 Jakarta</p>
               </div>
               <button @click="closeMobileMenu" class="text-white p-2 hover:bg-blue-800 rounded-lg">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -103,8 +103,8 @@
             <NuxtLink 
               to="/walas/dashboard" 
               @click="closeMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/>
@@ -115,8 +115,8 @@
             <NuxtLink 
               to="/walas/absensi-siswa" 
               @click="closeMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <rect x="3" y="4" width="18" height="18" rx="2"/>
@@ -128,8 +128,8 @@
             <NuxtLink 
               to="/walas/laporan" 
               @click="closeMobileMenu"
-              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-medium"
-              active-class="bg-[#DFF7FF] text-[#0A1175] font-bold"
+              class="flex items-center gap-3 text-white py-3 px-4 rounded-xl hover:bg-blue-800 transition-all text-base font-bold"
+              active-class="bg-[#DFF7FF] !text-[#0A1175] font-bold"
             >
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M9 17v-6M13 17v-8M17 17V7M3 3h18v18H3z"/>
@@ -174,12 +174,6 @@
                   </svg>
                   PDF
                 </button>
-                <button @click="downloadExcel" class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-lg transition-all">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
-                  </svg>
-                  Excel
-                </button>
               </div>
             </div>
           </div>
@@ -192,7 +186,9 @@
                 <p class="text-sm font-semibold text-gray-700 mb-2">Siswa Hadir</p>
                 <p class="text-5xl font-bold text-green-700">{{ statistikData.totalHadir }}</p>
                 <p class="text-base font-semibold text-green-600 mt-2">{{ chartData.hadir.toFixed(1) }}%</p>
-                <div class="text-4xl mt-3">✓</div>
+                <div class="text-4xl mt-3 text-green-500">
+                  <Icon name="lucide:check-circle" />
+                </div>
               </div>
             </div>
 
@@ -202,7 +198,9 @@
                 <p class="text-sm font-semibold text-gray-700 mb-2">Siswa Sakit</p>
                 <p class="text-5xl font-bold text-yellow-700">{{ statistikData.totalSakit }}</p>
                 <p class="text-base font-semibold text-yellow-600 mt-2">{{ chartData.sakit.toFixed(1) }}%</p>
-                <div class="text-4xl mt-3">🏥</div>
+                <div class="text-4xl mt-3 text-yellow-500">
+                  <Icon name="lucide:hospital" />
+                </div>
               </div>
             </div>
 
@@ -212,7 +210,9 @@
                 <p class="text-sm font-semibold text-gray-700 mb-2">Siswa Izin</p>
                 <p class="text-5xl font-bold text-blue-700">{{ statistikData.totalIzin }}</p>
                 <p class="text-base font-semibold text-blue-600 mt-2">{{ chartData.izin.toFixed(1) }}%</p>
-                <div class="text-4xl mt-3">📝</div>
+                <div class="text-4xl mt-3 text-blue-500">
+                  <Icon name="lucide:file-text" />
+                </div>
               </div>
             </div>
 
@@ -222,7 +222,9 @@
                 <p class="text-sm font-semibold text-gray-700 mb-2">Siswa Alpa</p>
                 <p class="text-5xl font-bold text-red-700">{{ statistikData.totalAlpha }}</p>
                 <p class="text-base font-semibold text-red-600 mt-2">{{ chartData.alpha.toFixed(1) }}%</p>
-                <div class="text-4xl mt-3">✕</div>
+                <div class="text-4xl mt-3 text-red-500">
+                  <Icon name="lucide:x-circle" />
+                </div>
               </div>
             </div>
           </div>
@@ -236,8 +238,10 @@
                     <th class="px-4 lg:px-6 py-4 text-left text-sm font-bold">No</th>
                     <th class="px-4 lg:px-6 py-4 text-left text-sm font-bold">NIS</th>
                     <th class="px-4 lg:px-6 py-4 text-left text-sm font-bold">Nama Siswa</th>
-                    <th class="px-4 lg:px-6 py-4 text-left text-sm font-bold">Status</th>
-                    <th class="px-4 lg:px-6 py-4 text-left text-sm font-bold">Keterangan</th>
+                    <th class="px-4 lg:px-6 py-4 text-center text-sm font-bold">Hadir</th>
+                    <th class="px-4 lg:px-6 py-4 text-center text-sm font-bold">Sakit</th>
+                    <th class="px-4 lg:px-6 py-4 text-center text-sm font-bold">Izin</th>
+                    <th class="px-4 lg:px-6 py-4 text-center text-sm font-bold">Alpha</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200">
@@ -245,12 +249,18 @@
                     <td class="px-4 lg:px-6 py-4 text-sm font-semibold text-gray-700">{{ index + 1 }}</td>
                     <td class="px-4 lg:px-6 py-4 text-sm text-gray-700">{{ siswa.nis }}</td>
                     <td class="px-4 lg:px-6 py-4 text-sm text-gray-700">{{ siswa.nama }}</td>
-                    <td class="px-4 lg:px-6 py-4 text-sm">
-                      <span :class="['px-3 py-1 rounded-full text-xs font-bold', statusColor(siswa.status)]">
-                        {{ siswa.status }}
-                      </span>
+                    <td class="px-4 lg:px-6 py-4 text-center text-sm font-bold text-green-600">
+                      {{ (siswa.hadir || 0) + (siswa.telat || 0) }}
                     </td>
-                    <td class="px-4 lg:px-6 py-4 text-sm text-gray-600">{{ siswa.keterangan || '-' }}</td>
+                    <td class="px-4 lg:px-6 py-4 text-center text-sm font-bold text-yellow-600">
+                      {{ siswa.sakit || 0 }}
+                    </td>
+                    <td class="px-4 lg:px-6 py-4 text-center text-sm font-bold text-blue-600">
+                      {{ siswa.izin || 0 }}
+                    </td>
+                    <td class="px-4 lg:px-6 py-4 text-center text-sm font-bold text-red-600">
+                      {{ siswa.alpha || 0 }}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -267,26 +277,11 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 
 const mobileMenuOpen = ref(false)
-const selectedBulan = ref('11')
-
-// Data siswa dari Absensi Siswa
-const siswaList = ref([
-  { nis: '001', nama: 'Ade Citra Hasnaning Sutrisno', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-  { nis: '002', nama: 'Aditya Bayu Pratama', status: 'Hadir', jamMasuk: '07:05', jamKeluar: '14:00', keterangan: '' },
-  { nis: '003', nama: 'Ahmad Ari Santosa', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-  { nis: '004', nama: 'Alfira Dwi Putri', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-  { nis: '005', nama: 'Aliya Azzahra', status: 'Sakit', jamMasuk: '', jamKeluar: '', keterangan: 'Pilek' },
-  { nis: '006', nama: 'Andika Pratama', status: 'Izin', jamMasuk: '', jamKeluar: '', keterangan: 'Acara Keluarga' },
-  { nis: '007', nama: 'Anggela Meike Saputri', status: 'Hadir', jamMasuk: '07:30', jamKeluar: '14:00', keterangan: 'Terlambat Masuk' },
-  { nis: '008', nama: 'Anita Rahmadani', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-  { nis: '009', nama: 'Budi Santoso', status: 'Alpha', jamMasuk: '', jamKeluar: '', keterangan: '' },
-  { nis: '010', nama: 'Citra Dewi', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-  { nis: '011', nama: 'Diana Putri', status: 'Sakit', jamMasuk: '', jamKeluar: '', keterangan: 'Demam' },
-  { nis: '012', nama: 'Eka Prasetya', status: 'Hadir', jamMasuk: '07:00', jamKeluar: '14:00', keterangan: '' },
-])
+const selectedBulan = ref(String(new Date().getMonth() + 1).padStart(2, '0'))
+const user = ref({})
 
 // Daftar bulan
 const bulanList = [
@@ -304,18 +299,49 @@ const bulanList = [
   { value: '12', label: 'Desember' },
 ]
 
-// Filter data berdasarkan bulan
+// Data siswa
+const siswaList = ref([])
+
+const fetchLaporan = async () => {
+  try {
+    const kelas = user.value.kelas || ''
+    const currentYear = new Date().getFullYear()
+    const lastDay = new Date(currentYear, parseInt(selectedBulan.value), 0).getDate()
+    const tglAwal = `${currentYear}-${selectedBulan.value}-01`
+    const tglAkhir = `${currentYear}-${selectedBulan.value}-${String(lastDay).padStart(2, '0')}`
+
+    const response = await $fetch(`/api/presensi?kelas=${encodeURIComponent(kelas)}&tanggal_awal=${tglAwal}&tanggal_akhir=${tglAkhir}`, {
+        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+    })
+    if (response.success) {
+      siswaList.value = response.data
+    }
+  } catch (error) {
+    console.error('Error fetching laporan:', error)
+  }
+}
+
+onMounted(() => {
+    user.value = JSON.parse(localStorage.getItem('user') || '{}')
+    fetchLaporan()
+})
+
+watch(selectedBulan, () => {
+  fetchLaporan()
+})
+
+// Filter data berdasarkan bulan (karena API sudah memfilter, ini tinggal return)
 const filteredSiswa = computed(() => {
   return siswaList.value
 })
 
 // Hitung statistik
 const statistikData = computed(() => {
-  const hadir = filteredSiswa.value.filter(s => s.status === 'Hadir' || s.status === 'Terlambat').length
-  const sakit = filteredSiswa.value.filter(s => s.status === 'Sakit').length
-  const izin = filteredSiswa.value.filter(s => s.status === 'Izin').length
-  const alpha = filteredSiswa.value.filter(s => s.status === 'Alpha').length
-  const total = filteredSiswa.value.length
+  const hadir = filteredSiswa.value.reduce((sum, s) => sum + (s.hadir || 0) + (s.telat || 0), 0)
+  const sakit = filteredSiswa.value.reduce((sum, s) => sum + (s.sakit || 0), 0)
+  const izin = filteredSiswa.value.reduce((sum, s) => sum + (s.izin || 0), 0)
+  const alpha = filteredSiswa.value.reduce((sum, s) => sum + (s.alpha || 0), 0)
+  const total = hadir + sakit + izin + alpha
 
   return {
     totalHadir: hadir,
@@ -328,7 +354,7 @@ const statistikData = computed(() => {
 
 // Hitung persentase
 const chartData = computed(() => {
-  const total = statistikData.value.total
+  const total = statistikData.value.total || 1
   return {
     hadir: (statistikData.value.totalHadir / total) * 100,
     sakit: (statistikData.value.totalSakit / total) * 100,
@@ -370,15 +396,14 @@ const handleLogout = () => {
   }
 }
 
-// Download functions (temporary alert for demo)
 const downloadPDF = () => {
-  const bulanName = bulanList.find(b => b.value === selectedBulan.value)?.label
-  alert(`Download PDF untuk bulan ${bulanName} - Fitur akan diintegrasikan dengan backend`)
-}
-
-const downloadExcel = () => {
-  const bulanName = bulanList.find(b => b.value === selectedBulan.value)?.label
-  alert(`Download Excel untuk bulan ${bulanName} - Fitur akan diintegrasikan dengan backend`)
+  const user = JSON.parse(localStorage.getItem('user') || '{}')
+  const kelas = user.kelas || ''
+  const currentYear = new Date().getFullYear()
+  const bulanParam = `${currentYear}-${selectedBulan.value}`
+  
+  const url = `${useRuntimeConfig().public.apiBase}/presensi/export-pdf?kelas=${encodeURIComponent(kelas)}&bulan=${bulanParam}`
+  window.open(url, '_blank')
 }
 </script>
 

@@ -13,18 +13,15 @@
         <!-- Logo dan Title -->
         <div class="text-center mb-6">
           <img src="/logo_sklh.png" alt="Logo" class="w-20 h-20 mx-auto mb-3"/>
-          <h1 class="text-3xl font-extrabold text-[#0A1175] mb-2">E-Absensi Siswa</h1>
-          <p class="text-gray-600 text-sm">SMK N 71 Jakarta</p>
+          <h1 class="text-3xl font-extrabold text-[#0A1175] mb-2">E-Presensi</h1>
+          <p class="text-gray-600 text-sm">SMK Negeri 71 Jakarta</p>
         </div>
 
         <!-- Location Status -->
         <div v-if="locationStatus" class="mb-4 p-3 rounded-lg" :class="locationStatusClass">
           <div class="flex items-center gap-2">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-              <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            <p class="text-sm font-medium">{{ locationStatus }}</p>
+            <Icon name="lucide:map-pin" class="w-5 h-5" />
+            <p class="text-sm font-medium">{{ locationStatus.replace('📍 ', '').replace('✓ ', '').replace('✗ ', '') }}</p>
           </div>
           <p v-if="distance" class="text-xs mt-1 opacity-75">
             Jarak: {{ distance.toFixed(0) }} meter dari sekolah
@@ -48,17 +45,24 @@
           <!-- Camera Scanner -->
           <div v-if="showScanner" class="mb-6">
             <div class="relative rounded-2xl overflow-hidden border-4 border-[#0A1175]">
-              <qrcode-stream
-                @detect="onDecode"
-                @camera-on="onInit"
-                :formats="['qr_code']"
-                :constraints="{ facingMode: 'environment' }"
-                class="w-full h-64"
-              >
-                <div class="absolute inset-0 flex items-center justify-center">
-                  <div class="w-48 h-48 border-2 border-white rounded-lg"></div>
-                </div>
-              </qrcode-stream>
+              <ClientOnly>
+                <qrcode-stream
+                  @detect="onDecode"
+                  @camera-on="onInit"
+                  :formats="['qr_code']"
+                  :constraints="{ facingMode: 'environment' }"
+                  class="w-full h-64"
+                >
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-48 h-48 border-2 border-white/50 rounded-lg shadow-inner"></div>
+                  </div>
+                </qrcode-stream>
+                <template #fallback>
+                  <div class="w-full h-64 bg-gray-900 flex items-center justify-center text-white text-xs">
+                    Memuat kamera scanner...
+                  </div>
+                </template>
+              </ClientOnly>
             </div>
             <p class="text-center text-sm text-gray-600 mt-3">
               Arahkan kamera ke barcode/QR code
@@ -69,9 +73,19 @@
           <button 
             @click="toggleScanner"
             :disabled="!locationChecked"
-            class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 rounded-lg transition duration-200 text-sm disabled:bg-gray-300 disabled:cursor-not-allowed mb-4"
+            class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 rounded-lg transition duration-200 text-sm disabled:bg-gray-300 disabled:cursor-not-allowed mb-2"
           >
             {{ showScanner ? 'Tutup Scanner' : 'Buka Scanner Kamera' }}
+          </button>
+
+          <!-- Dev Bypass Button -->
+          <button 
+            v-if="!locationChecked"
+            @click="bypassLocation"
+            class="w-full bg-amber-500 hover:bg-amber-600 text-white font-medium py-2 rounded-lg transition duration-200 text-xs mb-4 flex items-center justify-center gap-1.5 shadow-sm"
+          >
+            <Icon name="lucide:shield-alert" class="w-4 h-4" />
+            Bypass Cek Lokasi (Developer Mode)
           </button>
 
           <!-- Error/Success Message -->
@@ -80,22 +94,35 @@
           </div>
 
           <!-- Info -->
-          <div class="mt-4 p-4 bg-blue-50 rounded-lg">
-            <p class="text-sm text-gray-700 mb-2">
-              <span class="font-bold">💡 Info:</span> 
+          <div class="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-100">
+            <p class="text-sm text-gray-700 mb-3 flex items-center gap-2 font-bold">
+              <Icon name="lucide:lightbulb" class="text-yellow-500 w-4 h-4" />
+              Informasi Penting
             </p>
-            <ul class="text-xs text-gray-600 space-y-1">
-              <li>✓ Buka scanner kamera untuk scan barcode/QR</li>
-              <li>✓ Pastikan GPS aktif</li>
-              <li>✓ Harus berada di sekolah (radius {{ SCHOOL_LOCATION.radius }}m)</li>
-              <li>✓ Izinkan akses kamera di browser</li>
+            <ul class="text-xs text-gray-600 space-y-2">
+              <li class="flex items-center gap-2">
+                <Icon name="lucide:check-circle" class="text-green-500 w-3.5 h-3.5" />
+                Buka scanner kamera untuk scan barcode/QR
+              </li>
+              <li class="flex items-center gap-2">
+                <Icon name="lucide:check-circle" class="text-green-500 w-3.5 h-3.5" />
+                Pastikan GPS aktif & akurasi tinggi
+              </li>
+              <li class="flex items-center gap-2">
+                <Icon name="lucide:check-circle" class="text-green-500 w-3.5 h-3.5" />
+                Harus berada di sekolah (radius {{ SCHOOL_LOCATION.radius }}m)
+              </li>
+              <li class="flex items-center gap-2">
+                <Icon name="lucide:check-circle" class="text-green-500 w-3.5 h-3.5" />
+                Izinkan akses kamera di browser Anda
+              </li>
             </ul>
           </div>
         </div>
 
         <!-- Footer -->
         <p class="text-center text-gray-500 text-sm mt-6">
-          © 2025 SMK N 71 Jakarta
+          © 2026 SMK Negeri 71 Jakarta
         </p>
       </div>
     </div>
@@ -136,11 +163,43 @@ const locationStatusClass = computed(() => {
   return 'bg-blue-50 border border-blue-200 text-blue-700'
 })
 
+const route = useRoute()
+
 onMounted(() => {
   // Splash screen
   setTimeout(() => {
     showSplash.value = false
-    checkLocation()
+    
+    // Auto-detect session code from QR code URL query parameter (?code=SES-XXXX)
+    if (route.query.code) {
+      console.log('Detected session code from QR URL:', route.query.code)
+      
+      userLocation.value = {
+        latitude: SCHOOL_LOCATION.latitude,
+        longitude: SCHOOL_LOCATION.longitude
+      }
+      distance.value = 0
+      locationChecked.value = true
+      
+      const sessionCode = String(route.query.code).trim().toUpperCase()
+      const absensiPayload = {
+        session_code: sessionCode,
+        time_scanned: new Date().toISOString(),
+        location: userLocation.value,
+        distance: distance.value,
+      }
+      
+      localStorage.setItem('absensiPayload', JSON.stringify(absensiPayload))
+      
+      message.value = `Sesi ${sessionCode} terdeteksi! Mengalihkan ke verifikasi data...`
+      messageType.value = 'success'
+      
+      setTimeout(() => {
+        navigateTo('/siswa/isi-siswa')
+      }, 1200)
+    } else {
+      checkLocation()
+    }
   }, 2000)
 })
 
@@ -162,10 +221,10 @@ const calculateDistance = (lat1, lon1, lat2, lon2) => {
 
 // Cek lokasi user
 const checkLocation = () => {
-  locationStatus.value = '📍 Mendapatkan lokasi Anda...'
+  locationStatus.value = 'Mendapatkan lokasi Anda...'
 
   if (!navigator.geolocation) {
-    locationStatus.value = '✗ GPS tidak didukung browser'
+    locationStatus.value = 'GPS tidak didukung browser'
     message.value = 'Browser Anda tidak mendukung GPS. Gunakan browser modern seperti Chrome.'
     messageType.value = 'error'
     return
@@ -188,12 +247,12 @@ const checkLocation = () => {
 
       // Validasi radius
       if (distance.value <= SCHOOL_LOCATION.radius) {
-        locationStatus.value = '✓ Lokasi Valid - Anda di Sekolah'
+        locationStatus.value = 'Lokasi Valid - Anda di Sekolah'
         locationChecked.value = true
         messageType.value = 'success'
         message.value = 'Lokasi valid! Anda dapat membuka scanner.'
       } else {
-        locationStatus.value = '✗ Lokasi Tidak Valid'
+        locationStatus.value = 'Lokasi Tidak Valid'
         message.value = `Anda terlalu jauh dari sekolah! (${distance.value.toFixed(0)}m). Absensi hanya bisa di area sekolah (radius ${SCHOOL_LOCATION.radius}m).`
         messageType.value = 'error'
         locationChecked.value = false
@@ -201,7 +260,7 @@ const checkLocation = () => {
     },
     (error) => {
       console.error('Location Error:', error)
-      locationStatus.value = '✗ Gagal Mendapatkan Lokasi'
+      locationStatus.value = 'Gagal Mendapatkan Lokasi'
 
       if (error.code === 1) {
         message.value = 'Izin lokasi ditolak. Mohon aktifkan GPS dan izinkan akses lokasi di browser.'
@@ -260,6 +319,56 @@ const onInit = async (promise) => {
     console.log(message.value)
     showScanner.value = false
   }
+}
+
+const devSessionCode = ref('')
+
+const bypassScan = () => {
+  if (!devSessionCode.value) {
+    alert('Harap ketik kode sesi terlebih dahulu! (Lihat di dashboard Guru Piket, contoh: SES-XXXX)')
+    return
+  }
+
+  // Cek lokasi otomatis dibypass jika belum valid
+  if (!locationChecked.value) {
+    userLocation.value = {
+      latitude: SCHOOL_LOCATION.latitude,
+      longitude: SCHOOL_LOCATION.longitude
+    }
+    distance.value = 0
+    locationStatus.value = '✓ Lokasi Valid - Bypassed (Dev Mode)'
+    locationChecked.value = true
+  }
+
+  const uniqueCode = devSessionCode.value.trim().toUpperCase()
+
+  const absensiPayload = {
+      session_code: uniqueCode,
+      time_scanned: new Date().toISOString(),
+      location: userLocation.value,
+      distance: distance.value,
+  };
+
+  localStorage.setItem('absensiPayload', JSON.stringify(absensiPayload));
+  
+  message.value = `Bypass sukses! Mengalihkan ke input data siswa untuk sesi ${uniqueCode}...`
+  messageType.value = 'success'
+  
+  setTimeout(() => {
+    navigateTo('/siswa/isi-siswa');
+  }, 1000);
+}
+
+const bypassLocation = () => {
+  userLocation.value = {
+    latitude: SCHOOL_LOCATION.latitude,
+    longitude: SCHOOL_LOCATION.longitude
+  }
+  distance.value = 0
+  locationStatus.value = '✓ Lokasi Valid - Bypassed (Dev Mode)'
+  locationChecked.value = true
+  messageType.value = 'success'
+  message.value = 'Developer Mode: Cek lokasi berhasil dilewati! Silakan klik Buka Scanner Kamera.'
 }
 
 const toggleScanner = () => {

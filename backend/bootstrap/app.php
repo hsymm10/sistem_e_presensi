@@ -15,5 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // 
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->report(function (\Illuminate\Validation\ValidationException $e) {
+            \Illuminate\Support\Facades\Log::error('Validation failed: ' . json_encode($e->errors()));
+        });
     })->create();

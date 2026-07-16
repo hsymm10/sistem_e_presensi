@@ -18,16 +18,27 @@ class GuruPiketController extends Controller
             'password' => 'required',
         ]);
 
-        // Misalnya operator disimpan di users table dengan role 'operator'
         $credentials = $request->only('email', 'password');
         
-        // Autentikasi manual, bisa disesuaikan sesuai sistem user
-        $user = \App\Models\User::where('email', $credentials['email'])
-            ->whereJsonContains('roles', 'guru_piket')  // contoh filter role operator
-            ->first();
+        $user = \App\Models\User::where('email', $credentials['email'])->first();
 
         if (!$user || !Hash::check($credentials['password'], $user->password)) {
-            return response()->json(['message' => 'Email atau password salah'], 401);
+            return response()->json(['message' => 'Email atau password salah'], 400);
+        }
+
+        $roles = is_array($user->roles) ? $user->roles : json_decode($user->roles, true) ?? [];
+        
+        if (!in_array('guru_piket', $roles)) {
+            $roleNames = [];
+            if (in_array('walas', $roles)) $roleNames[] = 'Wali Kelas';
+            if (in_array('guru', $roles)) $roleNames[] = 'Guru Mapel';
+            if (in_array('operator', $roles)) $roleNames[] = 'Operator';
+            
+            $suggestion = count($roleNames) > 0 
+                ? "Anda seharusnya login di halaman " . implode(" atau ", $roleNames) . "."
+                : "Akun ini tidak memiliki akses.";
+                
+            return response()->json(['message' => "Akses ditolak. " . $suggestion], 403);
         }
 
         // Bisa tambahkan token API kalau pakai Laravel Sanctum, misal:
